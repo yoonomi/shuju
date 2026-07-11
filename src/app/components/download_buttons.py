@@ -52,7 +52,7 @@ def render_download_buttons(
                 data=csv_data,
                 file_name=f"{filename_prefix}.csv",
                 mime="text/csv",
-                use_container_width=True,
+                width='stretch',
             )
     with cols[1]:
         if show_excel:
@@ -62,5 +62,5 @@ def render_download_buttons(
                 data=excel_data,
                 file_name=f"{filename_prefix}.xlsx",
                 mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
-                use_container_width=True,
+                width='stretch',
             )

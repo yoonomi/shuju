@@ -47,7 +47,7 @@ def render_bar_chart(
         **kwargs,
     )
     fig = _update_layout(fig, title)
-    st.plotly_chart(fig, use_container_width=True)
+    st.plotly_chart(fig, width='stretch')
 
 
 def render_horizontal_bar(
@@ -66,7 +66,7 @@ def render_horizontal_bar(
         **kwargs,
     )
     fig = _update_layout(fig, title)
-    st.plotly_chart(fig, use_container_width=True)
+    st.plotly_chart(fig, width='stretch')
 
 
 def render_pie_chart(
@@ -83,7 +83,7 @@ def render_pie_chart(
         **kwargs,
     )
     fig = _update_layout(fig, title)
-    st.plotly_chart(fig, use_container_width=True)
+    st.plotly_chart(fig, width='stretch')
 
 
 def render_scatter_chart(
@@ -104,7 +104,7 @@ def render_scatter_chart(
         **kwargs,
     )
     fig = _update_layout(fig, title)
-    st.plotly_chart(fig, use_container_width=True)
+    st.plotly_chart(fig, width='stretch')
 
 
 def render_histogram(
@@ -122,7 +122,7 @@ def render_histogram(
         **kwargs,
     )
     fig = _update_layout(fig, title)
-    st.plotly_chart(fig, use_container_width=True)
+    st.plotly_chart(fig, width='stretch')
 
 
 def render_box_chart(
@@ -140,7 +140,7 @@ def render_box_chart(
         **kwargs,
     )
     fig = _update_layout(fig, title)
-    st.plotly_chart(fig, use_container_width=True)
+    st.plotly_chart(fig, width='stretch')
 
 
 def render_line_chart(
@@ -158,7 +158,7 @@ def render_line_chart(
         **kwargs,
     )
     fig = _update_layout(fig, title)
-    st.plotly_chart(fig, use_container_width=True)
+    st.plotly_chart(fig, width='stretch')
 
 
 def render_heatmap(
@@ -176,4 +176,4 @@ def render_heatmap(
     )
     fig = _update_layout(fig, title)
     fig.update_layout(height=CHART_HEIGHT + 100)
-    st.plotly_chart(fig, use_container_width=True)
+    st.plotly_chart(fig, width='stretch')

@@ -123,6 +123,6 @@ def render():
     st.markdown("---")
     st.subheader("🖼️ 关联规则可视化")
     if ASSOCIATION_RULES_PNG_PATH.exists():
-        st.image(str(ASSOCIATION_RULES_PNG_PATH), caption="关联规则网络图", use_container_width=True)
+        st.image(str(ASSOCIATION_RULES_PNG_PATH), caption="关联规则网络图", width='stretch')
     else:
         st.caption("📷 关联规则网络图 (图片未生成)")

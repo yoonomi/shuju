@@ -124,7 +124,7 @@ def render():
         col_idx = i % 2
         with img_cols[col_idx]:
             if path.exists():
-                st.image(str(path), caption=title, use_container_width=True)
+                st.image(str(path), caption=title, width='stretch')
             else:
                 st.caption(f"📷 {title} (图片未生成)")
 

@@ -127,7 +127,7 @@ erDiagram
         col_df = pd.DataFrame(table_info['column_details'])
         col_df = col_df[['name', 'type', 'notnull', 'pk', 'dflt_value']]
         col_df.columns = ['列名', '类型', '非空', '主键', '默认值']
-        st.dataframe(col_df, use_container_width=True, hide_index=True)
+        st.dataframe(col_df, width='stretch', hide_index=True)
 
         # 数据预览
         st.subheader(f"🔍 {selected_table} 数据预览")
