@@ -1,0 +1,626 @@
+[2026-07-11 23:40:30] INFO - ============================================================
+[2026-07-11 23:40:30] INFO -   第三阶段：数据仓库构建
+[2026-07-11 23:40:30] INFO - ============================================================
+[2026-07-11 23:40:30] INFO - 
+[Step 1/8] 读取清洗后数据...
+[2026-07-11 23:40:30] INFO - 已读取 8891 行, 41 列 来自: F:\Working\作业\711\keshe\data\processed\cleaned_product_data.csv
+[2026-07-11 23:40:30] INFO - 
+[Step 2/8] 构建维度表...
+[2026-07-11 23:40:30] INFO -   dim_product: 8888 行
+[2026-07-11 23:40:30] INFO -   dim_category: 18 行
+[2026-07-11 23:40:30] INFO -   dim_merchant: 1652 行
+[2026-07-11 23:40:30] INFO -   dim_source: 18 行
+[2026-07-11 23:40:30] INFO -   dim_price_level: 8 行
+[2026-07-11 23:40:30] INFO -   dim_stock_status: 4 行
+[2026-07-11 23:40:30] INFO -   dim_discount_type: 5 行
+[2026-07-11 23:40:30] INFO - 维度表构建完成: 7/7
+[2026-07-11 23:40:30] INFO - 
+[Step 3/8] 构建事实表...
+[2026-07-11 23:40:32] INFO - 事实表构建完成: 8891 行, 21 列
+[2026-07-11 23:40:32] INFO - 
+[Step 4/8] 加载数据到 SQLite 数据库...
+[2026-07-11 23:40:33] INFO - 数据库加载 成功
+[2026-07-11 23:40:33] INFO - 
+[Step 5/8] 构建分析宽表...
+[2026-07-11 23:40:33] INFO - 开始构建分析宽表...
+[2026-07-11 23:40:33] INFO - 关联维度表: dim_product (FK=product_key -> PK=product_key)
+[2026-07-11 23:40:33] INFO - 关联维度表: dim_category (FK=category_key -> PK=category_key)
+[2026-07-11 23:40:33] INFO - 关联维度表: dim_merchant (FK=merchant_key -> PK=merchant_key)
+[2026-07-11 23:40:33] INFO - 关联维度表: dim_source (FK=source_key -> PK=source_key)
+[2026-07-11 23:40:33] INFO - 关联维度表: dim_price_level (FK=price_level_key -> PK=price_level_key)
+[2026-07-11 23:40:33] INFO - 关联维度表: dim_stock_status (FK=stock_status_key -> PK=stock_status_key)
+[2026-07-11 23:40:33] INFO - 关联维度表: dim_discount_type (FK=discount_type_key -> PK=discount_type_key)
+[2026-07-11 23:40:33] INFO - 宽表构建完成: 8891 行, 22 列
+[2026-07-11 23:40:33] INFO - 宽表已导出至: F:\Working\作业\711\keshe\data\warehouse\marts\product_analysis_wide_table.csv (共 8891 行, 22 列)
+[2026-07-11 23:40:33] INFO - 使用中文字体: SimHei
+[2026-07-11 23:40:35] INFO - 宽表预览图像已保存至: F:\Working\作业\711\keshe\reports\figures\wide_table_preview.png
+[2026-07-11 23:40:35] INFO - 宽表构建完成: 8891 行, 22 列
+[2026-07-11 23:40:35] INFO - 
+[Step 6/8] 生成 ER 图...
+[2026-07-11 23:40:35] INFO - ER图使用中文字体: SimHei
+[2026-07-11 23:40:36] INFO - ER 图已保存至: F:\Working\作业\711\keshe\reports\figures\er_diagram_star_schema.png
+[2026-07-11 23:40:36] INFO - Mermaid ER 图已保存至: F:\Working\作业\711\keshe\reports\er_diagram_star_schema.md
+[2026-07-11 23:40:36] INFO - 
+[Step 7/8] 生成验证报告...
+[2026-07-11 23:40:36] INFO - ==================================================
+[2026-07-11 23:40:36] INFO - 开始生成数据仓库验证报告...
+[2026-07-11 23:40:36] INFO - ==================================================
+[2026-07-11 23:40:36] INFO - 1/9 检查表行数...
+[2026-07-11 23:40:36] INFO - 2/9 检查主键...
+[2026-07-11 23:40:36] INFO - ✓ 主键检查 [dim_product]: total=8888, unique=8888, null=0
+[2026-07-11 23:40:36] INFO - ✓ 主键检查 [dim_category]: total=18, unique=18, null=0
+[2026-07-11 23:40:36] INFO - ✓ 主键检查 [dim_merchant]: total=1652, unique=1652, null=0
+[2026-07-11 23:40:36] INFO - ✓ 主键检查 [dim_source]: total=18, unique=18, null=0
+[2026-07-11 23:40:36] INFO - ✓ 主键检查 [dim_price_level]: total=8, unique=8, null=0
+[2026-07-11 23:40:36] INFO - ✓ 主键检查 [dim_stock_status]: total=4, unique=4, null=0
+[2026-07-11 23:40:36] INFO - ✓ 主键检查 [dim_discount_type]: total=5, unique=5, null=0
+[2026-07-11 23:40:36] INFO - ✓ 主键检查 [fact_product_promotion]: total=8891, unique=8891
+[2026-07-11 23:40:36] INFO - 3/9 检查外键...
+[2026-07-11 23:40:36] INFO - ✓ 外键检查 [product_key -> dim_product]: unmatched=0, null=0
+[2026-07-11 23:40:36] INFO - ✓ 外键检查 [category_key -> dim_category]: unmatched=0, null=0
+[2026-07-11 23:40:36] INFO - ✓ 外键检查 [merchant_key -> dim_merchant]: unmatched=0, null=0
+[2026-07-11 23:40:36] INFO - ✓ 外键检查 [source_key -> dim_source]: unmatched=0, null=0
+[2026-07-11 23:40:36] INFO - ✓ 外键检查 [price_level_key -> dim_price_level]: unmatched=0, null=0
+[2026-07-11 23:40:36] INFO - ✓ 外键检查 [stock_status_key -> dim_stock_status]: unmatched=0, null=0
+[2026-07-11 23:40:36] INFO - ✓ 外键检查 [discount_type_key -> dim_discount_type]: unmatched=0, null=0
+[2026-07-11 23:40:36] INFO - 4/9 统计未知成员使用...
+[2026-07-11 23:40:36] INFO - 未知成员使用 [product_key]: 8891/8891 (100.0%)
+[2026-07-11 23:40:36] INFO - 未知成员使用 [merchant_key]: 166/8891 (1.87%)
+[2026-07-11 23:40:36] INFO - 未知成员使用 [price_level_key]: 12/8891 (0.13%)
+[2026-07-11 23:40:36] INFO - 未知成员使用 [stock_status_key]: 8891/8891 (100.0%)
+[2026-07-11 23:40:36] INFO - 5/9 验证价格水平...
+[2026-07-11 23:40:39] INFO - ✓ 价格水平验证: total=8879, unmapped=0, multi=0, overlap=False
+[2026-07-11 23:40:39] INFO - 6/9 检查自然键冲突...
+[2026-07-11 23:40:39] INFO - 商品自然键无冲突 ✓
+[2026-07-11 23:40:39] INFO - 7/9 检查来源可追溯性...
+[2026-07-11 23:40:39] INFO - ✓ 来源可追溯性验证: untraceable=0, duplicate_combos=0
+[2026-07-11 23:40:39] INFO - 8/9 验证宽表...
+[2026-07-11 23:40:39] INFO - ✓ 宽表验证: fact=8891, wide=8891, diff=0, dup_keys=0
+[2026-07-11 23:40:39] INFO - 9/9 汇总质量标记...
+[2026-07-11 23:40:39] ERROR - 验证报告生成失败: cannot convert the series to <class 'int'>
+[2026-07-11 23:40:39] INFO - 
+[Step 8/8] 生成文档...
+[2026-07-11 23:40:39] INFO - 设计说明已追加至: F:\Working\作业\711\keshe\docs\系统设计说明.md
+[2026-07-11 23:40:39] INFO - 
+============================================================
+[2026-07-11 23:40:39] INFO -   第三阶段构建完成！
+[2026-07-11 23:40:39] INFO -   耗时: 8.82 秒
+[2026-07-11 23:40:39] INFO -   维度表: 7/7
+[2026-07-11 23:40:39] INFO -   事实表: 8891 行
+[2026-07-11 23:40:39] INFO -   宽表: 8891 行
+[2026-07-11 23:40:39] INFO -   数据库加载: ✓
+[2026-07-11 23:40:39] INFO -   ER 图: ✓
+[2026-07-11 23:40:39] WARNING -   错误: 1 个
+[2026-07-11 23:40:39] WARNING -     - 验证报告生成失败: cannot convert the series to <class 'int'>
+[2026-07-11 23:40:39] INFO - ============================================================
+[2026-07-11 23:41:10] INFO - ============================================================
+[2026-07-11 23:41:10] INFO -   第三阶段：数据仓库构建
+[2026-07-11 23:41:10] INFO - ============================================================
+[2026-07-11 23:41:10] INFO - 
+[Step 1/8] 读取清洗后数据...
+[2026-07-11 23:41:10] INFO - 已读取 8891 行, 41 列 来自: F:\Working\作业\711\keshe\data\processed\cleaned_product_data.csv
+[2026-07-11 23:41:10] INFO - 
+[Step 2/8] 构建维度表...
+[2026-07-11 23:41:10] INFO -   dim_product: 8888 行
+[2026-07-11 23:41:10] INFO -   dim_category: 18 行
+[2026-07-11 23:41:10] INFO -   dim_merchant: 1652 行
+[2026-07-11 23:41:10] INFO -   dim_source: 18 行
+[2026-07-11 23:41:10] INFO -   dim_price_level: 8 行
+[2026-07-11 23:41:10] INFO -   dim_stock_status: 4 行
+[2026-07-11 23:41:10] INFO -   dim_discount_type: 5 行
+[2026-07-11 23:41:10] INFO - 维度表构建完成: 7/7
+[2026-07-11 23:41:10] INFO - 
+[Step 3/8] 构建事实表...
+[2026-07-11 23:41:12] INFO - 事实表构建完成: 8891 行, 21 列
+[2026-07-11 23:41:12] INFO - 
+[Step 4/8] 加载数据到 SQLite 数据库...
+[2026-07-11 23:41:13] INFO - 数据库加载 成功
+[2026-07-11 23:41:13] INFO - 
+[Step 5/8] 构建分析宽表...
+[2026-07-11 23:41:13] INFO - 开始构建分析宽表...
+[2026-07-11 23:41:13] INFO - 关联维度表: dim_product (FK=product_key -> PK=product_key)
+[2026-07-11 23:41:13] INFO - 关联维度表: dim_category (FK=category_key -> PK=category_key)
+[2026-07-11 23:41:13] INFO - 关联维度表: dim_merchant (FK=merchant_key -> PK=merchant_key)
+[2026-07-11 23:41:13] INFO - 关联维度表: dim_source (FK=source_key -> PK=source_key)
+[2026-07-11 23:41:13] INFO - 关联维度表: dim_price_level (FK=price_level_key -> PK=price_level_key)
+[2026-07-11 23:41:13] INFO - 关联维度表: dim_stock_status (FK=stock_status_key -> PK=stock_status_key)
+[2026-07-11 23:41:13] INFO - 关联维度表: dim_discount_type (FK=discount_type_key -> PK=discount_type_key)
+[2026-07-11 23:41:13] INFO - 宽表构建完成: 8891 行, 22 列
+[2026-07-11 23:41:13] INFO - 宽表已导出至: F:\Working\作业\711\keshe\data\warehouse\marts\product_analysis_wide_table.csv (共 8891 行, 22 列)
+[2026-07-11 23:41:13] INFO - 使用中文字体: SimHei
+[2026-07-11 23:41:15] INFO - 宽表预览图像已保存至: F:\Working\作业\711\keshe\reports\figures\wide_table_preview.png
+[2026-07-11 23:41:15] INFO - 宽表构建完成: 8891 行, 22 列
+[2026-07-11 23:41:15] INFO - 
+[Step 6/8] 生成 ER 图...
+[2026-07-11 23:41:15] INFO - ER图使用中文字体: SimHei
+[2026-07-11 23:41:16] INFO - ER 图已保存至: F:\Working\作业\711\keshe\reports\figures\er_diagram_star_schema.png
+[2026-07-11 23:41:16] INFO - Mermaid ER 图已保存至: F:\Working\作业\711\keshe\reports\er_diagram_star_schema.md
+[2026-07-11 23:41:16] INFO - 
+[Step 7/8] 生成验证报告...
+[2026-07-11 23:41:16] INFO - ==================================================
+[2026-07-11 23:41:16] INFO - 开始生成数据仓库验证报告...
+[2026-07-11 23:41:16] INFO - ==================================================
+[2026-07-11 23:41:16] INFO - 1/9 检查表行数...
+[2026-07-11 23:41:16] INFO - 2/9 检查主键...
+[2026-07-11 23:41:16] INFO - ✓ 主键检查 [dim_product]: total=8888, unique=8888, null=0
+[2026-07-11 23:41:16] INFO - ✓ 主键检查 [dim_category]: total=18, unique=18, null=0
+[2026-07-11 23:41:16] INFO - ✓ 主键检查 [dim_merchant]: total=1652, unique=1652, null=0
+[2026-07-11 23:41:16] INFO - ✓ 主键检查 [dim_source]: total=18, unique=18, null=0
+[2026-07-11 23:41:16] INFO - ✓ 主键检查 [dim_price_level]: total=8, unique=8, null=0
+[2026-07-11 23:41:16] INFO - ✓ 主键检查 [dim_stock_status]: total=4, unique=4, null=0
+[2026-07-11 23:41:16] INFO - ✓ 主键检查 [dim_discount_type]: total=5, unique=5, null=0
+[2026-07-11 23:41:16] INFO - ✓ 主键检查 [fact_product_promotion]: total=8891, unique=8891
+[2026-07-11 23:41:16] INFO - 3/9 检查外键...
+[2026-07-11 23:41:16] INFO - ✓ 外键检查 [product_key -> dim_product]: unmatched=0, null=0
+[2026-07-11 23:41:16] INFO - ✓ 外键检查 [category_key -> dim_category]: unmatched=0, null=0
+[2026-07-11 23:41:16] INFO - ✓ 外键检查 [merchant_key -> dim_merchant]: unmatched=0, null=0
+[2026-07-11 23:41:16] INFO - ✓ 外键检查 [source_key -> dim_source]: unmatched=0, null=0
+[2026-07-11 23:41:16] INFO - ✓ 外键检查 [price_level_key -> dim_price_level]: unmatched=0, null=0
+[2026-07-11 23:41:16] INFO - ✓ 外键检查 [stock_status_key -> dim_stock_status]: unmatched=0, null=0
+[2026-07-11 23:41:16] INFO - ✓ 外键检查 [discount_type_key -> dim_discount_type]: unmatched=0, null=0
+[2026-07-11 23:41:16] INFO - 4/9 统计未知成员使用...
+[2026-07-11 23:41:16] INFO - 未知成员使用 [product_key]: 8891/8891 (100.0%)
+[2026-07-11 23:41:16] INFO - 未知成员使用 [merchant_key]: 166/8891 (1.87%)
+[2026-07-11 23:41:16] INFO - 未知成员使用 [price_level_key]: 12/8891 (0.13%)
+[2026-07-11 23:41:16] INFO - 未知成员使用 [stock_status_key]: 8891/8891 (100.0%)
+[2026-07-11 23:41:16] INFO - 5/9 验证价格水平...
+[2026-07-11 23:41:19] INFO - ✓ 价格水平验证: total=8879, unmapped=0, multi=0, overlap=False
+[2026-07-11 23:41:19] INFO - 6/9 检查自然键冲突...
+[2026-07-11 23:41:19] INFO - 商品自然键无冲突 ✓
+[2026-07-11 23:41:19] INFO - 7/9 检查来源可追溯性...
+[2026-07-11 23:41:19] INFO - ✓ 来源可追溯性验证: untraceable=0, duplicate_combos=0
+[2026-07-11 23:41:19] INFO - 8/9 验证宽表...
+[2026-07-11 23:41:19] INFO - ✓ 宽表验证: fact=8891, wide=8891, diff=0, dup_keys=0
+[2026-07-11 23:41:19] INFO - 9/9 汇总质量标记...
+[2026-07-11 23:41:19] INFO - 质量标记汇总: total=8891, null=1389, clean=1389, flag_codes=3
+[2026-07-11 23:41:19] INFO - 写入验证报告至: F:\Working\作业\711\keshe\reports\data_quality\warehouse_validation_report.xlsx
+[2026-07-11 23:41:20] INFO - 验证报告已生成: F:\Working\作业\711\keshe\reports\data_quality\warehouse_validation_report.xlsx
+[2026-07-11 23:41:20] INFO - ==================================================
+[2026-07-11 23:41:20] INFO - ✓ 主键检查 [dim_product]: total=8888, unique=8888, null=0
+[2026-07-11 23:41:20] INFO - ✓ 主键检查 [dim_category]: total=18, unique=18, null=0
+[2026-07-11 23:41:20] INFO - ✓ 主键检查 [dim_merchant]: total=1652, unique=1652, null=0
+[2026-07-11 23:41:20] INFO - ✓ 主键检查 [dim_source]: total=18, unique=18, null=0
+[2026-07-11 23:41:20] INFO - ✓ 主键检查 [dim_price_level]: total=8, unique=8, null=0
+[2026-07-11 23:41:20] INFO - ✓ 主键检查 [dim_stock_status]: total=4, unique=4, null=0
+[2026-07-11 23:41:20] INFO - ✓ 主键检查 [dim_discount_type]: total=5, unique=5, null=0
+[2026-07-11 23:41:20] INFO - ✓ 主键检查 [fact_product_promotion]: total=8891, unique=8891
+[2026-07-11 23:41:20] INFO - ✓ 外键检查 [product_key -> dim_product]: unmatched=0, null=0
+[2026-07-11 23:41:20] INFO - ✓ 外键检查 [category_key -> dim_category]: unmatched=0, null=0
+[2026-07-11 23:41:20] INFO - ✓ 外键检查 [merchant_key -> dim_merchant]: unmatched=0, null=0
+[2026-07-11 23:41:20] INFO - ✓ 外键检查 [source_key -> dim_source]: unmatched=0, null=0
+[2026-07-11 23:41:20] INFO - ✓ 外键检查 [price_level_key -> dim_price_level]: unmatched=0, null=0
+[2026-07-11 23:41:20] INFO - ✓ 外键检查 [stock_status_key -> dim_stock_status]: unmatched=0, null=0
+[2026-07-11 23:41:20] INFO - ✓ 外键检查 [discount_type_key -> dim_discount_type]: unmatched=0, null=0
+[2026-07-11 23:41:20] INFO - 验证结果: 主键=✓, 外键=✓
+[2026-07-11 23:41:20] INFO - 
+[Step 8/8] 生成文档...
+[2026-07-11 23:41:20] INFO - 设计说明已追加至: F:\Working\作业\711\keshe\docs\系统设计说明.md
+[2026-07-11 23:41:20] INFO - 
+============================================================
+[2026-07-11 23:41:20] INFO -   第三阶段构建完成！
+[2026-07-11 23:41:20] INFO -   耗时: 9.99 秒
+[2026-07-11 23:41:20] INFO -   维度表: 7/7
+[2026-07-11 23:41:20] INFO -   事实表: 8891 行
+[2026-07-11 23:41:20] INFO -   宽表: 8891 行
+[2026-07-11 23:41:20] INFO -   数据库加载: ✓
+[2026-07-11 23:41:20] INFO -   ER 图: ✓
+[2026-07-11 23:41:20] INFO -   验证: ✓ 通过
+[2026-07-11 23:41:20] INFO - ============================================================
+[2026-07-11 23:50:05] INFO - ============================================================
+[2026-07-11 23:50:05] INFO -   第三阶段：数据仓库构建
+[2026-07-11 23:50:05] INFO - ============================================================
+[2026-07-11 23:50:05] INFO - 
+[Step 1/8] 读取清洗后数据...
+[2026-07-11 23:50:05] INFO - 已读取 8891 行, 41 列 来自: F:\Working\作业\711\keshe\data\processed\cleaned_product_data.csv
+[2026-07-11 23:50:05] INFO - 
+[Step 2/8] 构建维度表...
+[2026-07-11 23:50:05] INFO -   dim_product: 8888 行
+[2026-07-11 23:50:05] INFO -   dim_category: 18 行
+[2026-07-11 23:50:05] INFO -   dim_merchant: 1652 行
+[2026-07-11 23:50:05] INFO -   dim_source: 18 行
+[2026-07-11 23:50:05] INFO -   dim_price_level: 8 行
+[2026-07-11 23:50:05] INFO -   dim_stock_status: 4 行
+[2026-07-11 23:50:05] INFO -   dim_discount_type: 5 行
+[2026-07-11 23:50:05] INFO - 维度表构建完成: 7/7
+[2026-07-11 23:50:05] INFO - 
+[Step 3/8] 构建事实表...
+[2026-07-11 23:50:07] INFO - 事实表构建完成: 8891 行, 21 列
+[2026-07-11 23:50:07] INFO - 
+[Step 4/8] 加载数据到 SQLite 数据库...
+[2026-07-11 23:50:08] INFO - 数据库加载 成功
+[2026-07-11 23:50:08] INFO - 
+[Step 5/8] 构建分析宽表...
+[2026-07-11 23:50:08] INFO - 开始构建分析宽表...
+[2026-07-11 23:50:08] INFO - 关联维度表: dim_product (FK=product_key -> PK=product_key)
+[2026-07-11 23:50:08] INFO - 关联维度表: dim_category (FK=category_key -> PK=category_key)
+[2026-07-11 23:50:08] INFO - 关联维度表: dim_merchant (FK=merchant_key -> PK=merchant_key)
+[2026-07-11 23:50:08] INFO - 关联维度表: dim_source (FK=source_key -> PK=source_key)
+[2026-07-11 23:50:08] INFO - 关联维度表: dim_price_level (FK=price_level_key -> PK=price_level_key)
+[2026-07-11 23:50:08] INFO - 关联维度表: dim_stock_status (FK=stock_status_key -> PK=stock_status_key)
+[2026-07-11 23:50:08] INFO - 关联维度表: dim_discount_type (FK=discount_type_key -> PK=discount_type_key)
+[2026-07-11 23:50:08] INFO - 宽表构建完成: 8891 行, 22 列
+[2026-07-11 23:50:08] INFO - 宽表已导出至: F:\Working\作业\711\keshe\data\warehouse\marts\product_analysis_wide_table.csv (共 8891 行, 22 列)
+[2026-07-11 23:50:08] INFO - 使用中文字体: SimHei
+[2026-07-11 23:50:10] INFO - 宽表预览图像已保存至: F:\Working\作业\711\keshe\reports\figures\wide_table_preview.png
+[2026-07-11 23:50:10] INFO - 宽表构建完成: 8891 行, 22 列
+[2026-07-11 23:50:10] INFO - 
+[Step 6/8] 生成 ER 图...
+[2026-07-11 23:50:10] INFO - ER图使用中文字体: SimHei
+[2026-07-11 23:50:11] INFO - ER 图已保存至: F:\Working\作业\711\keshe\reports\figures\er_diagram_star_schema.png
+[2026-07-11 23:50:11] INFO - Mermaid ER 图已保存至: F:\Working\作业\711\keshe\reports\er_diagram_star_schema.md
+[2026-07-11 23:50:11] INFO - 
+[Step 7/8] 生成验证报告...
+[2026-07-11 23:50:11] INFO - ==================================================
+[2026-07-11 23:50:11] INFO - 开始生成数据仓库验证报告...
+[2026-07-11 23:50:11] INFO - ==================================================
+[2026-07-11 23:50:11] INFO - 1/9 检查表行数...
+[2026-07-11 23:50:11] INFO - 2/9 检查主键...
+[2026-07-11 23:50:11] INFO - ✓ 主键检查 [dim_product]: total=8888, unique=8888, null=0
+[2026-07-11 23:50:11] INFO - ✓ 主键检查 [dim_category]: total=18, unique=18, null=0
+[2026-07-11 23:50:11] INFO - ✓ 主键检查 [dim_merchant]: total=1652, unique=1652, null=0
+[2026-07-11 23:50:11] INFO - ✓ 主键检查 [dim_source]: total=18, unique=18, null=0
+[2026-07-11 23:50:11] INFO - ✓ 主键检查 [dim_price_level]: total=8, unique=8, null=0
+[2026-07-11 23:50:11] INFO - ✓ 主键检查 [dim_stock_status]: total=4, unique=4, null=0
+[2026-07-11 23:50:11] INFO - ✓ 主键检查 [dim_discount_type]: total=5, unique=5, null=0
+[2026-07-11 23:50:11] INFO - ✓ 主键检查 [fact_product_promotion]: total=8891, unique=8891
+[2026-07-11 23:50:11] INFO - 3/9 检查外键...
+[2026-07-11 23:50:11] INFO - ✓ 外键检查 [product_key -> dim_product]: unmatched=0, null=0
+[2026-07-11 23:50:11] INFO - ✓ 外键检查 [category_key -> dim_category]: unmatched=0, null=0
+[2026-07-11 23:50:11] INFO - ✓ 外键检查 [merchant_key -> dim_merchant]: unmatched=0, null=0
+[2026-07-11 23:50:11] INFO - ✓ 外键检查 [source_key -> dim_source]: unmatched=0, null=0
+[2026-07-11 23:50:11] INFO - ✓ 外键检查 [price_level_key -> dim_price_level]: unmatched=0, null=0
+[2026-07-11 23:50:11] INFO - ✓ 外键检查 [stock_status_key -> dim_stock_status]: unmatched=0, null=0
+[2026-07-11 23:50:11] INFO - ✓ 外键检查 [discount_type_key -> dim_discount_type]: unmatched=0, null=0
+[2026-07-11 23:50:11] INFO - 4/9 统计未知成员使用...
+[2026-07-11 23:50:11] INFO - 未知成员使用 [product_key]: 8891/8891 (100.0%)
+[2026-07-11 23:50:11] INFO - 未知成员使用 [merchant_key]: 166/8891 (1.87%)
+[2026-07-11 23:50:11] INFO - 未知成员使用 [price_level_key]: 12/8891 (0.13%)
+[2026-07-11 23:50:11] INFO - 5/9 验证价格水平...
+[2026-07-11 23:50:14] INFO - ✓ 价格水平验证: total=8879, unmapped=0, multi=0, overlap=False
+[2026-07-11 23:50:14] INFO - 6/9 检查自然键冲突...
+[2026-07-11 23:50:14] INFO - 商品自然键无冲突 ✓
+[2026-07-11 23:50:14] INFO - 7/9 检查来源可追溯性...
+[2026-07-11 23:50:14] INFO - ✓ 来源可追溯性验证: untraceable=0, duplicate_combos=0
+[2026-07-11 23:50:14] INFO - 8/9 验证宽表...
+[2026-07-11 23:50:14] INFO - ✓ 宽表验证: fact=8891, wide=8891, diff=0, dup_keys=0
+[2026-07-11 23:50:14] INFO - 9/9 汇总质量标记...
+[2026-07-11 23:50:14] INFO - 质量标记汇总: total=8891, null=1389, clean=1389, flag_codes=3
+[2026-07-11 23:50:14] INFO - 10/10 验证库存状态分布...
+[2026-07-11 23:50:14] INFO - 库存状态分布: {1: 2, 2: 7646, 3: 1243}
+[2026-07-11 23:50:14] INFO - 未知库存(Key=0): 0/8891 (0.0%)
+[2026-07-11 23:50:14] INFO - 品类-来源一致性: 需在构建时使用清洗数据验证
+[2026-07-11 23:50:14] INFO - 写入验证报告至: F:\Working\作业\711\keshe\reports\data_quality\warehouse_validation_report.xlsx
+[2026-07-11 23:50:14] INFO - 验证报告已生成: F:\Working\作业\711\keshe\reports\data_quality\warehouse_validation_report.xlsx
+[2026-07-11 23:50:14] INFO - ==================================================
+[2026-07-11 23:50:14] INFO - ✓ 主键检查 [dim_product]: total=8888, unique=8888, null=0
+[2026-07-11 23:50:14] INFO - ✓ 主键检查 [dim_category]: total=18, unique=18, null=0
+[2026-07-11 23:50:14] INFO - ✓ 主键检查 [dim_merchant]: total=1652, unique=1652, null=0
+[2026-07-11 23:50:14] INFO - ✓ 主键检查 [dim_source]: total=18, unique=18, null=0
+[2026-07-11 23:50:14] INFO - ✓ 主键检查 [dim_price_level]: total=8, unique=8, null=0
+[2026-07-11 23:50:14] INFO - ✓ 主键检查 [dim_stock_status]: total=4, unique=4, null=0
+[2026-07-11 23:50:14] INFO - ✓ 主键检查 [dim_discount_type]: total=5, unique=5, null=0
+[2026-07-11 23:50:14] INFO - ✓ 主键检查 [fact_product_promotion]: total=8891, unique=8891
+[2026-07-11 23:50:14] INFO - ✓ 外键检查 [product_key -> dim_product]: unmatched=0, null=0
+[2026-07-11 23:50:14] INFO - ✓ 外键检查 [category_key -> dim_category]: unmatched=0, null=0
+[2026-07-11 23:50:14] INFO - ✓ 外键检查 [merchant_key -> dim_merchant]: unmatched=0, null=0
+[2026-07-11 23:50:14] INFO - ✓ 外键检查 [source_key -> dim_source]: unmatched=0, null=0
+[2026-07-11 23:50:14] INFO - ✓ 外键检查 [price_level_key -> dim_price_level]: unmatched=0, null=0
+[2026-07-11 23:50:14] INFO - ✓ 外键检查 [stock_status_key -> dim_stock_status]: unmatched=0, null=0
+[2026-07-11 23:50:14] INFO - ✓ 外键检查 [discount_type_key -> dim_discount_type]: unmatched=0, null=0
+[2026-07-11 23:50:14] INFO - 库存状态分布: {1: 2, 2: 7646, 3: 1243}
+[2026-07-11 23:50:14] INFO - 未知库存(Key=0): 0/8891 (0.0%)
+[2026-07-11 23:50:14] INFO - 生成品类来源一致性报告...
+[2026-07-11 23:50:14] INFO - 品类-来源一致性: 一致=8891(100.0%), 不一致=0
+[2026-07-11 23:50:15] INFO - 品类来源一致性报告: F:\Working\作业\711\keshe\data\warehouse\warehouse\品类来源一致性报告.xlsx
+[2026-07-11 23:50:15] INFO - 验证结果: 主键=✓, 外键=✓, 库存分布=✓
+[2026-07-11 23:50:15] INFO - 
+[Step 8/8] 生成文档...
+[2026-07-11 23:50:15] INFO - 设计说明已追加至: F:\Working\作业\711\keshe\docs\系统设计说明.md
+[2026-07-11 23:50:15] INFO - 
+============================================================
+[2026-07-11 23:50:15] INFO -   第三阶段构建完成！
+[2026-07-11 23:50:15] INFO -   耗时: 9.88 秒
+[2026-07-11 23:50:15] INFO -   维度表: 7/7
+[2026-07-11 23:50:15] INFO -   事实表: 8891 行
+[2026-07-11 23:50:15] INFO -   宽表: 8891 行
+[2026-07-11 23:50:15] INFO -   数据库加载: ✓
+[2026-07-11 23:50:15] INFO -   ER 图: ✓
+[2026-07-11 23:50:15] INFO -   验证: ✓ 通过
+[2026-07-11 23:50:15] INFO - ============================================================
+[2026-07-12 00:25:12] INFO - ============================================================
+[2026-07-12 00:25:12] INFO -   第三阶段：数据仓库构建
+[2026-07-12 00:25:12] INFO - ============================================================
+[2026-07-12 00:25:12] INFO - 
+[Step 1/8] 读取清洗后数据...
+[2026-07-12 00:25:12] INFO - 已读取 8891 行, 41 列 来自: F:\Working\作业\711\keshe\data\processed\cleaned_product_data.csv
+[2026-07-12 00:25:12] INFO - 
+[Step 2/8] 构建维度表...
+[2026-07-12 00:25:13] INFO -   dim_product: 8888 行
+[2026-07-12 00:25:13] INFO -   dim_category: 18 行
+[2026-07-12 00:25:13] INFO -   dim_merchant: 1652 行
+[2026-07-12 00:25:13] INFO -   dim_source: 18 行
+[2026-07-12 00:25:13] INFO -   dim_price_level: 8 行
+[2026-07-12 00:25:13] INFO -   dim_stock_status: 4 行
+[2026-07-12 00:25:13] INFO -   dim_discount_type: 5 行
+[2026-07-12 00:25:13] INFO - 维度表构建完成: 7/7
+[2026-07-12 00:25:13] INFO - 
+[Step 3/8] 构建事实表...
+[2026-07-12 00:25:15] INFO - 事实表构建完成: 8891 行, 21 列
+[2026-07-12 00:25:15] INFO - 
+[Step 4/8] 加载数据到 SQLite 数据库...
+[2026-07-12 00:25:15] INFO - 数据库加载 成功
+[2026-07-12 00:25:15] INFO - 
+[Step 5/8] 构建分析宽表...
+[2026-07-12 00:25:15] INFO - 开始构建分析宽表...
+[2026-07-12 00:25:15] INFO - 关联维度表: dim_product (FK=product_key -> PK=product_key)
+[2026-07-12 00:25:15] INFO - 关联维度表: dim_category (FK=category_key -> PK=category_key)
+[2026-07-12 00:25:15] INFO - 关联维度表: dim_merchant (FK=merchant_key -> PK=merchant_key)
+[2026-07-12 00:25:15] INFO - 关联维度表: dim_source (FK=source_key -> PK=source_key)
+[2026-07-12 00:25:15] INFO - 关联维度表: dim_price_level (FK=price_level_key -> PK=price_level_key)
+[2026-07-12 00:25:15] INFO - 关联维度表: dim_stock_status (FK=stock_status_key -> PK=stock_status_key)
+[2026-07-12 00:25:15] INFO - 关联维度表: dim_discount_type (FK=discount_type_key -> PK=discount_type_key)
+[2026-07-12 00:25:15] INFO - 宽表构建完成: 8891 行, 22 列
+[2026-07-12 00:25:15] INFO - 宽表已导出至: F:\Working\作业\711\keshe\data\warehouse\marts\product_analysis_wide_table.csv (共 8891 行, 22 列)
+[2026-07-12 00:25:16] INFO - 使用中文字体: SimHei
+[2026-07-12 00:25:18] INFO - 宽表预览图像已保存至: F:\Working\作业\711\keshe\reports\figures\wide_table_preview.png
+[2026-07-12 00:25:18] INFO - 宽表构建完成: 8891 行, 22 列
+[2026-07-12 00:25:18] INFO - 
+[Step 6/8] 生成 ER 图...
+[2026-07-12 00:25:18] INFO - ER图使用中文字体: SimHei
+[2026-07-12 00:25:19] INFO - ER 图已保存至: F:\Working\作业\711\keshe\reports\figures\er_diagram_star_schema.png
+[2026-07-12 00:25:19] INFO - Mermaid ER 图已保存至: F:\Working\作业\711\keshe\reports\er_diagram_star_schema.md
+[2026-07-12 00:25:19] INFO - 
+[Step 7/8] 生成验证报告...
+[2026-07-12 00:25:19] INFO - ==================================================
+[2026-07-12 00:25:19] INFO - 开始生成数据仓库验证报告...
+[2026-07-12 00:25:19] INFO - ==================================================
+[2026-07-12 00:25:19] INFO - 1/9 检查表行数...
+[2026-07-12 00:25:19] INFO - 2/9 检查主键...
+[2026-07-12 00:25:19] INFO - ✓ 主键检查 [dim_product]: total=8888, unique=8888, null=0
+[2026-07-12 00:25:19] INFO - ✓ 主键检查 [dim_category]: total=18, unique=18, null=0
+[2026-07-12 00:25:19] INFO - ✓ 主键检查 [dim_merchant]: total=1652, unique=1652, null=0
+[2026-07-12 00:25:19] INFO - ✓ 主键检查 [dim_source]: total=18, unique=18, null=0
+[2026-07-12 00:25:19] INFO - ✓ 主键检查 [dim_price_level]: total=8, unique=8, null=0
+[2026-07-12 00:25:19] INFO - ✓ 主键检查 [dim_stock_status]: total=4, unique=4, null=0
+[2026-07-12 00:25:19] INFO - ✓ 主键检查 [dim_discount_type]: total=5, unique=5, null=0
+[2026-07-12 00:25:19] INFO - ✓ 主键检查 [fact_product_promotion]: total=8891, unique=8891
+[2026-07-12 00:25:19] INFO - 3/9 检查外键...
+[2026-07-12 00:25:19] INFO - ✓ 外键检查 [product_key -> dim_product]: unmatched=0, null=0
+[2026-07-12 00:25:19] INFO - ✓ 外键检查 [category_key -> dim_category]: unmatched=0, null=0
+[2026-07-12 00:25:19] INFO - ✓ 外键检查 [merchant_key -> dim_merchant]: unmatched=0, null=0
+[2026-07-12 00:25:19] INFO - ✓ 外键检查 [source_key -> dim_source]: unmatched=0, null=0
+[2026-07-12 00:25:19] INFO - ✓ 外键检查 [price_level_key -> dim_price_level]: unmatched=0, null=0
+[2026-07-12 00:25:19] INFO - ✓ 外键检查 [stock_status_key -> dim_stock_status]: unmatched=0, null=0
+[2026-07-12 00:25:19] INFO - ✓ 外键检查 [discount_type_key -> dim_discount_type]: unmatched=0, null=0
+[2026-07-12 00:25:19] INFO - 4/9 统计未知成员使用...
+[2026-07-12 00:25:19] INFO - 未知成员使用 [merchant_key]: 166/8891 (1.87%)
+[2026-07-12 00:25:19] INFO - 未知成员使用 [price_level_key]: 12/8891 (0.13%)
+[2026-07-12 00:25:19] INFO - 5/9 验证价格水平...
+[2026-07-12 00:25:22] INFO - ✓ 价格水平验证: total=8879, unmapped=0, multi=0, overlap=False
+[2026-07-12 00:25:22] INFO - 6/9 检查自然键冲突...
+[2026-07-12 00:25:22] INFO - 商品自然键无冲突 ✓
+[2026-07-12 00:25:22] INFO - 7/9 检查来源可追溯性...
+[2026-07-12 00:25:22] INFO - ✓ 来源可追溯性验证: untraceable=0, duplicate_combos=0
+[2026-07-12 00:25:22] INFO - 8/9 验证宽表...
+[2026-07-12 00:25:22] INFO - ✓ 宽表验证: fact=8891, wide=8891, diff=0, dup_keys=0
+[2026-07-12 00:25:22] INFO - 9/9 汇总质量标记...
+[2026-07-12 00:25:22] INFO - 质量标记汇总: total=8891, null=1389, clean=1389, flag_codes=3
+[2026-07-12 00:25:22] INFO - 10/10 验证库存状态分布...
+[2026-07-12 00:25:22] INFO - 库存状态分布: {1: 2, 2: 7646, 3: 1243}
+[2026-07-12 00:25:22] INFO - 未知库存(Key=0): 0/8891 (0.0%)
+[2026-07-12 00:25:22] INFO - 品类-来源一致性: 需在构建时使用清洗数据验证
+[2026-07-12 00:25:22] INFO - 写入验证报告至: F:\Working\作业\711\keshe\reports\data_quality\warehouse_validation_report.xlsx
+[2026-07-12 00:25:22] INFO - 验证报告已生成: F:\Working\作业\711\keshe\reports\data_quality\warehouse_validation_report.xlsx
+[2026-07-12 00:25:22] INFO - ==================================================
+[2026-07-12 00:25:22] INFO - ✓ 主键检查 [dim_product]: total=8888, unique=8888, null=0
+[2026-07-12 00:25:22] INFO - ✓ 主键检查 [dim_category]: total=18, unique=18, null=0
+[2026-07-12 00:25:22] INFO - ✓ 主键检查 [dim_merchant]: total=1652, unique=1652, null=0
+[2026-07-12 00:25:22] INFO - ✓ 主键检查 [dim_source]: total=18, unique=18, null=0
+[2026-07-12 00:25:22] INFO - ✓ 主键检查 [dim_price_level]: total=8, unique=8, null=0
+[2026-07-12 00:25:22] INFO - ✓ 主键检查 [dim_stock_status]: total=4, unique=4, null=0
+[2026-07-12 00:25:22] INFO - ✓ 主键检查 [dim_discount_type]: total=5, unique=5, null=0
+[2026-07-12 00:25:22] INFO - ✓ 主键检查 [fact_product_promotion]: total=8891, unique=8891
+[2026-07-12 00:25:22] INFO - ✓ 外键检查 [product_key -> dim_product]: unmatched=0, null=0
+[2026-07-12 00:25:22] INFO - ✓ 外键检查 [category_key -> dim_category]: unmatched=0, null=0
+[2026-07-12 00:25:22] INFO - ✓ 外键检查 [merchant_key -> dim_merchant]: unmatched=0, null=0
+[2026-07-12 00:25:22] INFO - ✓ 外键检查 [source_key -> dim_source]: unmatched=0, null=0
+[2026-07-12 00:25:22] INFO - ✓ 外键检查 [price_level_key -> dim_price_level]: unmatched=0, null=0
+[2026-07-12 00:25:22] INFO - ✓ 外键检查 [stock_status_key -> dim_stock_status]: unmatched=0, null=0
+[2026-07-12 00:25:22] INFO - ✓ 外键检查 [discount_type_key -> dim_discount_type]: unmatched=0, null=0
+[2026-07-12 00:25:22] INFO - 库存状态分布: {1: 2, 2: 7646, 3: 1243}
+[2026-07-12 00:25:22] INFO - 未知库存(Key=0): 0/8891 (0.0%)
+[2026-07-12 00:25:22] INFO - 生成品类来源一致性报告...
+[2026-07-12 00:25:22] INFO - 品类-来源一致性: 一致=8891(100.0%), 不一致=0
+[2026-07-12 00:25:22] INFO - 品类来源一致性报告: F:\Working\作业\711\keshe\data\warehouse\warehouse\品类来源一致性报告.xlsx
+[2026-07-12 00:25:22] INFO - 验证结果: 主键=✓, 外键=✓, 库存分布=✓
+[2026-07-12 00:25:22] INFO - 
+[Step 8/8] 生成文档...
+[2026-07-12 00:25:22] INFO - 设计说明已追加至: F:\Working\作业\711\keshe\docs\系统设计说明.md
+[2026-07-12 00:25:22] INFO - 
+============================================================
+[2026-07-12 00:25:22] INFO -   第三阶段构建完成！
+[2026-07-12 00:25:22] INFO -   耗时: 9.95 秒
+[2026-07-12 00:25:22] INFO -   维度表: 7/7
+[2026-07-12 00:25:22] INFO -   事实表: 8891 行
+[2026-07-12 00:25:22] INFO -   宽表: 8891 行
+[2026-07-12 00:25:22] INFO -   数据库加载: ✓
+[2026-07-12 00:25:22] INFO -   ER 图: ✓
+[2026-07-12 00:25:22] INFO -   验证: ✓ 通过
+[2026-07-12 00:25:22] INFO - ============================================================
+[2026-07-12 01:13:17] INFO - ============================================================
+[2026-07-12 01:13:17] INFO -   第三阶段：数据仓库构建
+[2026-07-12 01:13:17] INFO - ============================================================
+[2026-07-12 01:13:17] INFO - 
+[Step 1/8] 读取清洗后数据...
+[2026-07-12 01:13:17] INFO - 已读取 8891 行, 41 列 来自: F:\Working\作业\711\keshe\data\processed\cleaned_product_data.csv
+[2026-07-12 01:13:17] INFO - 
+[Step 2/8] 构建维度表...
+[2026-07-12 01:13:17] INFO -   dim_product: 8888 行
+[2026-07-12 01:13:17] INFO -   dim_category: 18 行
+[2026-07-12 01:13:17] INFO -   dim_merchant: 1652 行
+[2026-07-12 01:13:17] INFO -   dim_source: 18 行
+[2026-07-12 01:13:17] INFO -   dim_price_level: 8 行
+[2026-07-12 01:13:17] INFO -   dim_stock_status: 4 行
+[2026-07-12 01:13:17] INFO -   dim_discount_type: 5 行
+[2026-07-12 01:13:17] INFO - 维度表构建完成: 7/7
+[2026-07-12 01:13:17] INFO - 
+[Step 3/8] 构建事实表...
+[2026-07-12 01:13:19] INFO - 事实表构建完成: 8891 行, 21 列
+[2026-07-12 01:13:19] INFO - 
+[Step 4/8] 加载数据到 SQLite 数据库...
+[2026-07-12 01:13:20] INFO - 数据库加载 成功
+[2026-07-12 01:13:20] INFO - 
+[Step 5/8] 构建分析宽表...
+[2026-07-12 01:13:20] INFO - 开始构建分析宽表...
+[2026-07-12 01:13:20] INFO - 关联维度表: dim_product (FK=product_key -> PK=product_key)
+[2026-07-12 01:13:20] INFO - 关联维度表: dim_category (FK=category_key -> PK=category_key)
+[2026-07-12 01:13:20] INFO - 关联维度表: dim_merchant (FK=merchant_key -> PK=merchant_key)
+[2026-07-12 01:13:20] INFO - 关联维度表: dim_source (FK=source_key -> PK=source_key)
+[2026-07-12 01:13:20] INFO - 关联维度表: dim_price_level (FK=price_level_key -> PK=price_level_key)
+[2026-07-12 01:13:20] INFO - 关联维度表: dim_stock_status (FK=stock_status_key -> PK=stock_status_key)
+[2026-07-12 01:13:20] INFO - 关联维度表: dim_discount_type (FK=discount_type_key -> PK=discount_type_key)
+[2026-07-12 01:13:20] INFO - 宽表构建完成: 8891 行, 22 列
+[2026-07-12 01:13:20] INFO - 宽表已导出至: F:\Working\作业\711\keshe\data\warehouse\marts\product_analysis_wide_table.csv (共 8891 行, 22 列)
+[2026-07-12 01:13:20] INFO - 使用中文字体: SimHei
+[2026-07-12 01:13:22] INFO - 宽表预览图像已保存至: F:\Working\作业\711\keshe\reports\figures\wide_table_preview.png
+[2026-07-12 01:13:22] INFO - 宽表构建完成: 8891 行, 22 列
+[2026-07-12 01:13:22] INFO - 
+[Step 6/8] 生成 ER 图...
+[2026-07-12 01:13:22] INFO - ER图使用中文字体: SimHei
+[2026-07-12 01:13:23] INFO - ER 图已保存至: F:\Working\作业\711\keshe\reports\figures\er_diagram_star_schema.png
+[2026-07-12 01:13:23] INFO - Mermaid ER 图已保存至: F:\Working\作业\711\keshe\reports\er_diagram_star_schema.md
+[2026-07-12 01:13:23] INFO - 
+[Step 7/8] 生成验证报告...
+[2026-07-12 01:13:23] INFO - ==================================================
+[2026-07-12 01:13:23] INFO - 开始生成数据仓库验证报告...
+[2026-07-12 01:13:23] INFO - ==================================================
+[2026-07-12 01:13:23] INFO - 1/9 检查表行数...
+[2026-07-12 01:13:23] INFO - 2/9 检查主键...
+[2026-07-12 01:13:23] INFO - ✓ 主键检查 [dim_product]: total=8888, unique=8888, null=0
+[2026-07-12 01:13:23] INFO - ✓ 主键检查 [dim_category]: total=18, unique=18, null=0
+[2026-07-12 01:13:23] INFO - ✓ 主键检查 [dim_merchant]: total=1652, unique=1652, null=0
+[2026-07-12 01:13:23] INFO - ✓ 主键检查 [dim_source]: total=18, unique=18, null=0
+[2026-07-12 01:13:23] INFO - ✓ 主键检查 [dim_price_level]: total=8, unique=8, null=0
+[2026-07-12 01:13:23] INFO - ✓ 主键检查 [dim_stock_status]: total=4, unique=4, null=0
+[2026-07-12 01:13:23] INFO - ✓ 主键检查 [dim_discount_type]: total=5, unique=5, null=0
+[2026-07-12 01:13:23] INFO - ✓ 主键检查 [fact_product_promotion]: total=8891, unique=8891
+[2026-07-12 01:13:23] INFO - 3/9 检查外键...
+[2026-07-12 01:13:23] INFO - ✓ 外键检查 [product_key -> dim_product]: unmatched=0, null=0
+[2026-07-12 01:13:23] INFO - ✓ 外键检查 [category_key -> dim_category]: unmatched=0, null=0
+[2026-07-12 01:13:23] INFO - ✓ 外键检查 [merchant_key -> dim_merchant]: unmatched=0, null=0
+[2026-07-12 01:13:23] INFO - ✓ 外键检查 [source_key -> dim_source]: unmatched=0, null=0
+[2026-07-12 01:13:23] INFO - ✓ 外键检查 [price_level_key -> dim_price_level]: unmatched=0, null=0
+[2026-07-12 01:13:23] INFO - ✓ 外键检查 [stock_status_key -> dim_stock_status]: unmatched=0, null=0
+[2026-07-12 01:13:23] INFO - ✓ 外键检查 [discount_type_key -> dim_discount_type]: unmatched=0, null=0
+[2026-07-12 01:13:23] INFO - 4/9 统计未知成员使用...
+[2026-07-12 01:13:23] INFO - 未知成员使用 [merchant_key]: 166/8891 (1.87%)
+[2026-07-12 01:13:23] INFO - 未知成员使用 [price_level_key]: 12/8891 (0.13%)
+[2026-07-12 01:13:23] INFO - 5/9 验证价格水平...
+[2026-07-12 01:13:25] INFO - ✓ 价格水平验证: total=8879, unmapped=0, multi=0, overlap=False
+[2026-07-12 01:13:25] INFO - 6/9 检查自然键冲突...
+[2026-07-12 01:13:25] INFO - 商品自然键无冲突 ✓
+[2026-07-12 01:13:25] INFO - 7/9 检查来源可追溯性...
+[2026-07-12 01:13:25] INFO - ✓ 来源可追溯性验证: untraceable=0, duplicate_combos=0
+[2026-07-12 01:13:25] INFO - 8/9 验证宽表...
+[2026-07-12 01:13:25] INFO - ✓ 宽表验证: fact=8891, wide=8891, diff=0, dup_keys=0
+[2026-07-12 01:13:25] INFO - 9/9 汇总质量标记...
+[2026-07-12 01:13:25] INFO - 质量标记汇总: total=8891, null=1389, clean=1389, flag_codes=3
+[2026-07-12 01:13:25] INFO - 10/10 验证库存状态分布...
+[2026-07-12 01:13:25] INFO - 库存状态分布: {1: 2, 2: 7646, 3: 1243}
+[2026-07-12 01:13:25] INFO - 未知库存(Key=0): 0/8891 (0.0%)
+[2026-07-12 01:13:25] INFO - 品类-来源一致性: 需在构建时使用清洗数据验证
+[2026-07-12 01:13:25] INFO - 写入验证报告至: F:\Working\作业\711\keshe\reports\data_quality\warehouse_validation_report.xlsx
+[2026-07-12 01:13:26] INFO - 验证报告已生成: F:\Working\作业\711\keshe\reports\data_quality\warehouse_validation_report.xlsx
+[2026-07-12 01:13:26] INFO - ==================================================
+[2026-07-12 01:13:26] INFO - ✓ 主键检查 [dim_product]: total=8888, unique=8888, null=0
+[2026-07-12 01:13:26] INFO - ✓ 主键检查 [dim_category]: total=18, unique=18, null=0
+[2026-07-12 01:13:26] INFO - ✓ 主键检查 [dim_merchant]: total=1652, unique=1652, null=0
+[2026-07-12 01:13:26] INFO - ✓ 主键检查 [dim_source]: total=18, unique=18, null=0
+[2026-07-12 01:13:26] INFO - ✓ 主键检查 [dim_price_level]: total=8, unique=8, null=0
+[2026-07-12 01:13:26] INFO - ✓ 主键检查 [dim_stock_status]: total=4, unique=4, null=0
+[2026-07-12 01:13:26] INFO - ✓ 主键检查 [dim_discount_type]: total=5, unique=5, null=0
+[2026-07-12 01:13:26] INFO - ✓ 主键检查 [fact_product_promotion]: total=8891, unique=8891
+[2026-07-12 01:13:26] INFO - ✓ 外键检查 [product_key -> dim_product]: unmatched=0, null=0
+[2026-07-12 01:13:26] INFO - ✓ 外键检查 [category_key -> dim_category]: unmatched=0, null=0
+[2026-07-12 01:13:26] INFO - ✓ 外键检查 [merchant_key -> dim_merchant]: unmatched=0, null=0
+[2026-07-12 01:13:26] INFO - ✓ 外键检查 [source_key -> dim_source]: unmatched=0, null=0
+[2026-07-12 01:13:26] INFO - ✓ 外键检查 [price_level_key -> dim_price_level]: unmatched=0, null=0
+[2026-07-12 01:13:26] INFO - ✓ 外键检查 [stock_status_key -> dim_stock_status]: unmatched=0, null=0
+[2026-07-12 01:13:26] INFO - ✓ 外键检查 [discount_type_key -> dim_discount_type]: unmatched=0, null=0
+[2026-07-12 01:13:26] INFO - 库存状态分布: {1: 2, 2: 7646, 3: 1243}
+[2026-07-12 01:13:26] INFO - 未知库存(Key=0): 0/8891 (0.0%)
+[2026-07-12 01:13:26] INFO - 生成品类来源一致性报告...
+[2026-07-12 01:13:26] INFO - 品类-来源一致性: 一致=8891(100.0%), 不一致=0
+[2026-07-12 01:13:26] INFO - 品类来源一致性报告: F:\Working\作业\711\keshe\data\warehouse\warehouse\品类来源一致性报告.xlsx
+[2026-07-12 01:13:26] INFO - 验证结果: 主键=✓, 外键=✓, 库存分布=✓
+[2026-07-12 01:13:26] INFO - 
+[Step 8/8] 生成文档...
+[2026-07-12 01:13:26] INFO - 设计说明已追加至: F:\Working\作业\711\keshe\docs\系统设计说明.md
+[2026-07-12 01:13:26] INFO - 
+============================================================
+[2026-07-12 01:13:26] INFO -   第三阶段构建完成！
+[2026-07-12 01:13:26] INFO -   耗时: 8.75 秒
+[2026-07-12 01:13:26] INFO -   维度表: 7/7
+[2026-07-12 01:13:26] INFO -   事实表: 8891 行
+[2026-07-12 01:13:26] INFO -   宽表: 8891 行
+[2026-07-12 01:13:26] INFO -   数据库加载: ✓
+[2026-07-12 01:13:26] INFO -   ER 图: ✓
+[2026-07-12 01:13:26] INFO -   验证: ✓ 通过
+[2026-07-12 01:13:26] INFO - ============================================================
+[2026-07-12 01:23:22] INFO - ============================================================
+[2026-07-12 01:23:22] INFO -   第三阶段：数据仓库构建
+[2026-07-12 01:23:22] INFO - ============================================================
+[2026-07-12 01:23:22] INFO - 
+[Step 1/8] 读取清洗后数据...
+[2026-07-12 01:23:22] INFO - 已读取 8891 行, 41 列 来自: F:\Working\作业\711\keshe\data\processed\cleaned_product_data.csv
+[2026-07-12 01:23:22] INFO - 
+[Step 2/8] 构建维度表...
+[2026-07-12 01:23:22] INFO -   dim_product: 8888 行
+[2026-07-12 01:23:22] INFO -   dim_category: 18 行
+[2026-07-12 01:23:22] INFO -   dim_merchant: 1652 行
+[2026-07-12 01:23:22] INFO -   dim_source: 18 行
+[2026-07-12 01:23:22] INFO -   dim_price_level: 8 行
+[2026-07-12 01:23:22] INFO -   dim_stock_status: 4 行
+[2026-07-12 01:23:22] INFO -   dim_discount_type: 5 行
+[2026-07-12 01:23:22] INFO - 维度表构建完成: 7/7
+[2026-07-12 01:23:22] INFO - 
+[Step 3/8] 构建事实表...
+[2026-07-12 01:23:24] INFO - 事实表构建完成: 8891 行, 21 列
+[2026-07-12 01:23:24] INFO - 
+[Step 4/8] 加载数据到 SQLite 数据库...
+[2026-07-12 01:23:24] INFO - 数据库加载 成功
+[2026-07-12 01:23:24] INFO - 
+[Step 5/8] 构建分析宽表...
+[2026-07-12 01:23:24] INFO - 开始构建分析宽表...
+[2026-07-12 01:23:24] INFO - 关联维度表: dim_product (FK=product_key -> PK=product_key)
+[2026-07-12 01:23:24] INFO - 关联维度表: dim_category (FK=category_key -> PK=category_key)
+[2026-07-12 01:23:24] INFO - 关联维度表: dim_merchant (FK=merchant_key -> PK=merchant_key)
+[2026-07-12 01:23:24] INFO - 关联维度表: dim_source (FK=source_key -> PK=source_key)
+[2026-07-12 01:23:24] INFO - 关联维度表: dim_price_level (FK=price_level_key -> PK=price_level_key)
+[2026-07-12 01:23:24] INFO - 关联维度表: dim_stock_status (FK=stock_status_key -> PK=stock_status_key)
+[2026-07-12 01:23:24] INFO - 关联维度表: dim_discount_type (FK=discount_type_key -> PK=discount_type_key)
+[2026-07-12 01:23:24] INFO - 宽表构建完成: 8891 行, 22 列
+[2026-07-12 01:23:25] INFO - 宽表已导出至: F:\Working\作业\711\keshe\data\warehouse\marts\product_analysis_wide_table.csv (共 8891 行, 22 列)
+[2026-07-12 01:23:25] INFO - 使用中文字体: SimHei
+[2026-07-12 01:23:27] INFO - 宽表预览图像已保存至: F:\Working\作业\711\keshe\reports\figures\wide_table_preview.png
+[2026-07-12 01:23:27] INFO - 宽表构建完成: 8891 行, 22 列
+[2026-07-12 01:23:27] INFO - 
+[Step 6/8] 生成 ER 图...
+[2026-07-12 01:23:27] INFO - ER图使用中文字体: SimHei
+[2026-07-12 01:23:28] INFO - ER 图已保存至: F:\Working\作业\711\keshe\reports\figures\er_diagram_star_schema.png
+[2026-07-12 01:23:28] INFO - Mermaid ER 图已保存至: F:\Working\作业\711\keshe\reports\er_diagram_star_schema.md
+[2026-07-12 01:23:28] INFO - 
+[Step 7/8] 跳过验证（使用 --validate 启用）
+[2026-07-12 01:23:28] INFO - 
+[Step 8/8] 生成文档...
+[2026-07-12 01:23:28] INFO - 设计说明已追加至: F:\Working\作业\711\keshe\docs\系统设计说明.md
+[2026-07-12 01:23:28] INFO - 
+============================================================
+[2026-07-12 01:23:28] INFO -   第三阶段构建完成！
+[2026-07-12 01:23:28] INFO -   耗时: 6.42 秒
+[2026-07-12 01:23:28] INFO -   维度表: 7/7
+[2026-07-12 01:23:28] INFO -   事实表: 8891 行
+[2026-07-12 01:23:28] INFO -   宽表: 8891 行
+[2026-07-12 01:23:28] INFO -   数据库加载: OK
+[2026-07-12 01:23:28] INFO -   ER 图: OK
+[2026-07-12 01:23:28] INFO - ============================================================

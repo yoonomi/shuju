@@ -1,0 +1,1130 @@
+[2026-07-12 00:10:43] INFO - ============================================================
+[2026-07-12 00:10:43] INFO -   第四阶段：数据挖掘分析
+[2026-07-12 00:10:43] INFO - ============================================================
+[2026-07-12 00:10:43] INFO - 
+[Step 1/8] 加载宽表数据...
+[2026-07-12 00:10:43] INFO - 已加载宽表: 8891 行, 22 列 来自: F:\Working\作业\711\keshe\data\warehouse\marts\product_analysis_wide_table.csv
+[2026-07-12 00:10:43] INFO - 
+[Step 2/8] 检查建模数据质量...
+[2026-07-12 00:10:43] INFO - 开始检查建模数据...
+[2026-07-12 00:10:43] INFO - 行数: 8891, 列数: 22
+[2026-07-12 00:10:43] INFO - 数值列: 11, 类别列: 11
+[2026-07-12 00:10:43] INFO - 内存占用: 7.92 MB
+[2026-07-12 00:10:43] INFO - 
+[Step 3/8] 特征工程...
+[2026-07-12 00:10:43] INFO - 准备特征 (Option A)...
+[2026-07-12 00:10:43] INFO - 缺失值数量（处理前）: 1008
+[2026-07-12 00:10:43] INFO -   列 'market_price' 缺失值以中位数 658.0000 填充
+[2026-07-12 00:10:43] INFO -   列 'promotion_price' 缺失值以中位数 248.0000 填充
+[2026-07-12 00:10:43] INFO -   列 'source_discount_rate' 缺失值以中位数 0.3896 填充
+[2026-07-12 00:10:43] INFO -   列 'calculated_discount_rate' 缺失值以中位数 0.3886 填充
+[2026-07-12 00:10:43] INFO -   列 'discount_amount' 缺失值以中位数 389.0000 填充
+[2026-07-12 00:10:43] INFO -   列 'price_reduction_rate' 缺失值以中位数 0.6114 填充
+[2026-07-12 00:10:43] INFO - 最终特征矩阵: 8891 行 x 7 列
+[2026-07-12 00:10:43] INFO - 特征列: ['market_price', 'promotion_price', 'source_discount_rate', 'calculated_discount_rate', 'discount_amount', 'price_reduction_rate', 'quality_issue_count']
+[2026-07-12 00:10:43] INFO - 准备特征 (Option B)...
+[2026-07-12 00:10:43] INFO - 缺失值数量（处理前）: 8656
+[2026-07-12 00:10:43] INFO -   列 'market_price' 缺失值以中位数 658.0000 填充
+[2026-07-12 00:10:43] INFO -   列 'promotion_price' 缺失值以中位数 248.0000 填充
+[2026-07-12 00:10:43] INFO -   列 'source_discount_rate' 缺失值以中位数 0.3896 填充
+[2026-07-12 00:10:43] INFO -   列 'calculated_discount_rate' 缺失值以中位数 0.3886 填充
+[2026-07-12 00:10:43] INFO -   列 'discount_amount' 缺失值以中位数 389.0000 填充
+[2026-07-12 00:10:43] INFO -   列 'price_reduction_rate' 缺失值以中位数 0.6114 填充
+[2026-07-12 00:10:43] INFO -   列 'stock_quantity' 缺失值以中位数 5000.0000 填充
+[2026-07-12 00:10:43] INFO - 最终特征矩阵: 8891 行 x 8 列
+[2026-07-12 00:10:43] INFO - 特征列: ['market_price', 'promotion_price', 'source_discount_rate', 'calculated_discount_rate', 'discount_amount', 'price_reduction_rate', 'stock_quantity', 'quality_issue_count']
+[2026-07-12 00:10:44] INFO - 建模数据报告已保存: F:\Working\作业\711\keshe\reports\data_quality\modeling_data_report.xlsx
+[2026-07-12 00:10:44] INFO - 特征工程完成 (Option A): 7 个特征
+[2026-07-12 00:10:44] INFO - 特征工程完成 (Option B): 8 个特征
+[2026-07-12 00:10:44] INFO - 
+[Step 4/8] 聚类分析...
+[2026-07-12 00:10:44] INFO - 开始聚类分析，特征列: ['market_price', 'promotion_price', 'source_discount_rate', 'calculated_discount_rate', 'discount_amount', 'price_reduction_rate']
+[2026-07-12 00:10:44] INFO - 特征矩阵标准化完成: (8891, 6)
+[2026-07-12 00:10:44] ERROR - 聚类分析失败: Input X contains NaN.
+KMeans does not accept missing values encoded as NaN natively. For supervised learning, you might want to consider sklearn.ensemble.HistGradientBoostingClassifier and Regressor which accept missing values encoded as NaNs natively. Alternatively, it is possible to preprocess the data, for instance by using an imputer transformer in a pipeline or drop samples with missing values. See https://scikit-learn.org/stable/modules/impute.html You can find a list of all estimators that handle NaN values at the following page: https://scikit-learn.org/stable/modules/impute.html#estimators-that-handle-nan-values
+Traceback (most recent call last):
+  File "F:\Working\作业\711\keshe\src\mining\clustering.py", line 401, in run_clustering
+    eval_results = evaluate_k_values(X_scaled, k_range)
+  File "F:\Working\作业\711\keshe\src\mining\clustering.py", line 50, in evaluate_k_values
+    labels = kmeans.fit_predict(X_scaled)
+  File "F:\ana\lib\site-packages\sklearn\cluster\_kmeans.py", line 1064, in fit_predict
+    return self.fit(X, sample_weight=sample_weight).labels_
+  File "F:\ana\lib\site-packages\sklearn\base.py", line 1365, in wrapper
+    return fit_method(estimator, *args, **kwargs)
+  File "F:\ana\lib\site-packages\sklearn\cluster\_kmeans.py", line 1454, in fit
+    X = validate_data(
+  File "F:\ana\lib\site-packages\sklearn\utils\validation.py", line 2954, in validate_data
+    out = check_array(X, input_name="X", **check_params)
+  File "F:\ana\lib\site-packages\sklearn\utils\validation.py", line 1105, in check_array
+    _assert_all_finite(
+  File "F:\ana\lib\site-packages\sklearn\utils\validation.py", line 120, in _assert_all_finite
+    _assert_all_finite_element_wise(
+  File "F:\ana\lib\site-packages\sklearn\utils\validation.py", line 169, in _assert_all_finite_element_wise
+    raise ValueError(msg_err)
+ValueError: Input X contains NaN.
+KMeans does not accept missing values encoded as NaN natively. For supervised learning, you might want to consider sklearn.ensemble.HistGradientBoostingClassifier and Regressor which accept missing values encoded as NaNs natively. Alternatively, it is possible to preprocess the data, for instance by using an imputer transformer in a pipeline or drop samples with missing values. See https://scikit-learn.org/stable/modules/impute.html You can find a list of all estimators that handle NaN values at the following page: https://scikit-learn.org/stable/modules/impute.html#estimators-that-handle-nan-values
+[2026-07-12 00:10:44] INFO - 
+[Step 5/8] 分类分析...
+[2026-07-12 00:10:44] INFO - 评估分类可行性...
+[2026-07-12 00:10:44] INFO - 分类可行性评估完成:
+                  目标变量                                          描述 可行性                   原因   正例数   负例数    正例占比    不平衡度                                            泄露特征  可用特征数
+0     is_high_discount                             高折扣商品（折扣率高于中位数）  可行                       4323  4568  0.4862  0.9464  source_discount_rate, calculated_discount_rate     13
+1        is_high_price                             高价格商品（市场价高于中位数）  可行                       4351  4540  0.4894  0.9584                   market_price, promotion_price     13
+2    has_quality_issue                 存在质量问题（data_quality_flag非空）  可行                       7502  1389  0.8438  0.1852                                                     15
+3  discount_consistent  折扣一致（discount_consistency_flag为consistent）  困难  类别极度不平衡（正例占比=97.1%）  8634   257  0.9711  0.0298                                                     15
+[2026-07-12 00:10:44] INFO - 选择目标变量: is_high_discount (高折扣商品（折扣率高于中位数）)
+[2026-07-12 00:10:44] WARNING - 删除 7659 行含缺失值的数据
+[2026-07-12 00:10:44] INFO - 数据切分完成: 训练集 985 行, 测试集 247 行
+[2026-07-12 00:10:44] INFO - 特征: 7 数值 + 8 类别 = 15 列
+[2026-07-12 00:10:44] INFO - 训练模型: LogisticRegression...
+[2026-07-12 00:10:44] INFO -   LogisticRegression: accuracy=0.9919, f1=0.9933, roc_auc=0.9999310154525387
+[2026-07-12 00:10:44] INFO - 训练模型: DecisionTree...
+[2026-07-12 00:10:44] INFO -   DecisionTree: accuracy=1.0000, f1=1.0000, roc_auc=1.0
+[2026-07-12 00:10:44] INFO - 训练模型: RandomForest...
+[2026-07-12 00:10:45] INFO -   RandomForest: accuracy=1.0000, f1=1.0000, roc_auc=1.0
+[2026-07-12 00:10:45] INFO - 最佳模型: DecisionTree (F1=1.0000)
+[2026-07-12 00:10:45] INFO - 最佳模型已保存: F:\Working\作业\711\keshe\reports\figures\mining\best_classifier_DecisionTree.joblib
+[2026-07-12 00:10:45] INFO - 混淆矩阵已保存: F:\Working\作业\711\keshe\reports\figures\mining\confusion_matrix.png
+[2026-07-12 00:10:45] INFO - ROC 曲线已保存: F:\Working\作业\711\keshe\reports\figures\mining\roc_curve.png
+[2026-07-12 00:10:45] WARNING - 特征名数量 (15) 与重要性数量 (702) 不匹配
+[2026-07-12 00:10:45] INFO - 特征重要性图已保存: F:\Working\作业\711\keshe\reports\figures\mining\feature_importance.png
+[2026-07-12 00:10:45] INFO - 模型对比图已保存: F:\Working\作业\711\keshe\reports\figures\mining\model_comparison.png
+[2026-07-12 00:10:45] INFO - 分类分析完成: 最佳模型=DecisionTree
+[2026-07-12 00:10:45] INFO - 
+[Step 6/8] 关联规则分析...
+[2026-07-12 00:10:45] INFO - 准备事务数据，类别列: ['category_name', 'price_level_name', 'discount_type', 'stock_status', 'discount_consistency_flag']
+[2026-07-12 00:10:46] INFO - 事务编码完成: 8891 个事务, 38 个商品, 平均每事务 5.00 项
+[2026-07-12 00:10:46] INFO - 挖掘频繁项集 (min_support=0.02)...
+[2026-07-12 00:10:46] INFO - 发现 277 个频繁项集 (最大长度=5)
+[2026-07-12 00:10:46] INFO - 最高支持度: 0.9711
+[2026-07-12 00:10:46] INFO - 生成关联规则 (min_confidence=0.5, min_lift=1.0)...
+[2026-07-12 00:10:46] INFO - 生成 601 条规则 (min_lift=1.0)
+[2026-07-12 00:10:46] INFO - 长度过滤: 601 -> 477 (max_len=4)
+[2026-07-12 00:10:46] INFO - Lift 过滤: 477 -> 477
+[2026-07-12 00:10:46] INFO - 筛选后剩余 477 条规则 (0 条平凡规则)
+[2026-07-12 00:10:46] INFO - 关联规则图已保存: F:\Working\作业\711\keshe\reports\figures\mining\association_rules.png
+[2026-07-12 00:10:46] INFO - 关联规则分析完成: 601 条规则, 筛选后 477 条
+[2026-07-12 00:10:46] INFO - 关联规则分析完成: 477 条规则
+[2026-07-12 00:10:46] INFO - 
+[Step 7/8] 数据泄露检查...
+[2026-07-12 00:10:46] INFO - ==================================================
+[2026-07-12 00:10:46] INFO - 开始数据泄露检查
+[2026-07-12 00:10:46] INFO - ==================================================
+[2026-07-12 00:10:46] INFO - 未检测到直接泄露
+[2026-07-12 00:10:46] WARNING - 检测到 4 个间接泄露 (目标=is_high_discount)
+[2026-07-12 00:10:46] INFO - 预处理泄露检查（概念性）：
+[2026-07-12 00:10:46] INFO -   - 确保 StandardScaler 在训练集上拟合，再转换测试集
+[2026-07-12 00:10:46] INFO -   - 确保缺失值填充使用训练集的统计量
+[2026-07-12 00:10:46] INFO -   - 确保特征选择不基于全数据集信息
+[2026-07-12 00:10:46] INFO -   - 推荐使用 Pipeline 和 ColumnTransformer 自动管理
+[2026-07-12 00:10:46] INFO - 切分检查通过：训练集和测试集无重叠
+[2026-07-12 00:10:46] INFO - 泄露检查完成: 4 个问题, 整体风险: 中
+[2026-07-12 00:10:46] INFO - 泄露检查报告已保存: F:\Working\作业\711\keshe\reports\data_quality\leakage_check_report.xlsx
+[2026-07-12 00:10:46] INFO - 
+[Step 8/8] 保存模型与生成报告...
+[2026-07-12 00:10:46] ERROR - 模型保存/报告生成失败: Object of type bool_ is not JSON serializable
+Traceback (most recent call last):
+  File "F:\Working\作业\711\keshe\src\mining\run_mining.py", line 284, in run_stage4
+    save_model_metadata(model_metadata, str(paths['model_metadata']))
+  File "F:\Working\作业\711\keshe\src\mining\model_evaluation.py", line 248, in save_model_metadata
+    json.dump(serializable_info, f, ensure_ascii=False, indent=2)
+  File "F:\ana\lib\json\__init__.py", line 179, in dump
+    for chunk in iterable:
+  File "F:\ana\lib\json\encoder.py", line 431, in _iterencode
+    yield from _iterencode_dict(o, _current_indent_level)
+  File "F:\ana\lib\json\encoder.py", line 405, in _iterencode_dict
+    yield from chunks
+  File "F:\ana\lib\json\encoder.py", line 405, in _iterencode_dict
+    yield from chunks
+  File "F:\ana\lib\json\encoder.py", line 438, in _iterencode
+    o = _default(o)
+  File "F:\ana\lib\json\encoder.py", line 179, in default
+    raise TypeError(f'Object of type {o.__class__.__name__} '
+TypeError: Object of type bool_ is not JSON serializable
+[2026-07-12 00:10:46] INFO - 
+============================================================
+[2026-07-12 00:10:46] INFO -   第四阶段挖掘分析完成！
+[2026-07-12 00:10:46] INFO -   耗时: 3.26 秒
+[2026-07-12 00:10:46] INFO -   数据: 8891 行 x 23 列
+[2026-07-12 00:10:46] INFO -   聚类: ✗ (K=N/A)
+[2026-07-12 00:10:46] INFO -   分类: ✓
+[2026-07-12 00:10:46] INFO -   关联规则: ✓ (477 条)
+[2026-07-12 00:10:46] WARNING -   错误: 2 个
+[2026-07-12 00:10:46] WARNING -     - Input X contains NaN.
+KMeans does not accept missing values encoded as NaN natively. For supervised learning, you might want to consider sklearn.ensemble.HistGradientBoostingClassifier and Regressor which accept missing values encoded as NaNs natively. Alternatively, it is possible to preprocess the data, for instance by using an imputer transformer in a pipeline or drop samples with missing values. See https://scikit-learn.org/stable/modules/impute.html You can find a list of all estimators that handle NaN values at the following page: https://scikit-learn.org/stable/modules/impute.html#estimators-that-handle-nan-values
+[2026-07-12 00:10:46] WARNING -     - 模型保存/报告生成失败: Object of type bool_ is not JSON serializable
+[2026-07-12 00:10:46] INFO - ============================================================
+[2026-07-12 00:11:06] INFO - ============================================================
+[2026-07-12 00:11:06] INFO -   第四阶段：数据挖掘分析
+[2026-07-12 00:11:06] INFO - ============================================================
+[2026-07-12 00:11:06] INFO - 
+[Step 1/8] 加载宽表数据...
+[2026-07-12 00:11:06] INFO - 已加载宽表: 8891 行, 22 列 来自: F:\Working\作业\711\keshe\data\warehouse\marts\product_analysis_wide_table.csv
+[2026-07-12 00:11:06] INFO - 
+[Step 2/8] 检查建模数据质量...
+[2026-07-12 00:11:06] INFO - 开始检查建模数据...
+[2026-07-12 00:11:06] INFO - 行数: 8891, 列数: 22
+[2026-07-12 00:11:06] INFO - 数值列: 11, 类别列: 11
+[2026-07-12 00:11:06] INFO - 内存占用: 7.92 MB
+[2026-07-12 00:11:06] INFO - 
+[Step 3/8] 特征工程...
+[2026-07-12 00:11:06] INFO - 准备特征 (Option A)...
+[2026-07-12 00:11:07] INFO - 缺失值数量（处理前）: 1008
+[2026-07-12 00:11:07] INFO -   列 'market_price' 缺失值以中位数 658.0000 填充
+[2026-07-12 00:11:07] INFO -   列 'promotion_price' 缺失值以中位数 248.0000 填充
+[2026-07-12 00:11:07] INFO -   列 'source_discount_rate' 缺失值以中位数 0.3896 填充
+[2026-07-12 00:11:07] INFO -   列 'calculated_discount_rate' 缺失值以中位数 0.3886 填充
+[2026-07-12 00:11:07] INFO -   列 'discount_amount' 缺失值以中位数 389.0000 填充
+[2026-07-12 00:11:07] INFO -   列 'price_reduction_rate' 缺失值以中位数 0.6114 填充
+[2026-07-12 00:11:07] INFO - 最终特征矩阵: 8891 行 x 7 列
+[2026-07-12 00:11:07] INFO - 特征列: ['market_price', 'promotion_price', 'source_discount_rate', 'calculated_discount_rate', 'discount_amount', 'price_reduction_rate', 'quality_issue_count']
+[2026-07-12 00:11:07] INFO - 准备特征 (Option B)...
+[2026-07-12 00:11:07] INFO - 缺失值数量（处理前）: 8656
+[2026-07-12 00:11:07] INFO -   列 'market_price' 缺失值以中位数 658.0000 填充
+[2026-07-12 00:11:07] INFO -   列 'promotion_price' 缺失值以中位数 248.0000 填充
+[2026-07-12 00:11:07] INFO -   列 'source_discount_rate' 缺失值以中位数 0.3896 填充
+[2026-07-12 00:11:07] INFO -   列 'calculated_discount_rate' 缺失值以中位数 0.3886 填充
+[2026-07-12 00:11:07] INFO -   列 'discount_amount' 缺失值以中位数 389.0000 填充
+[2026-07-12 00:11:07] INFO -   列 'price_reduction_rate' 缺失值以中位数 0.6114 填充
+[2026-07-12 00:11:07] INFO -   列 'stock_quantity' 缺失值以中位数 5000.0000 填充
+[2026-07-12 00:11:07] INFO - 最终特征矩阵: 8891 行 x 8 列
+[2026-07-12 00:11:07] INFO - 特征列: ['market_price', 'promotion_price', 'source_discount_rate', 'calculated_discount_rate', 'discount_amount', 'price_reduction_rate', 'stock_quantity', 'quality_issue_count']
+[2026-07-12 00:11:07] INFO - 建模数据报告已保存: F:\Working\作业\711\keshe\reports\data_quality\modeling_data_report.xlsx
+[2026-07-12 00:11:07] INFO - 特征工程完成 (Option A): 7 个特征
+[2026-07-12 00:11:07] INFO - 特征工程完成 (Option B): 8 个特征
+[2026-07-12 00:11:07] INFO - 
+[Step 4/8] 聚类分析...
+[2026-07-12 00:11:07] INFO - 开始聚类分析，特征列: ['market_price', 'promotion_price', 'source_discount_rate', 'calculated_discount_rate', 'discount_amount', 'price_reduction_rate']
+[2026-07-12 00:11:07] WARNING - 特征矩阵包含 1008 个 NaN 值，使用中位数填充
+[2026-07-12 00:11:07] INFO - NaN 值填充完成
+[2026-07-12 00:11:07] INFO - 特征矩阵标准化完成: (8891, 6)
+[2026-07-12 00:11:09] INFO -   K=2: inertia=33735.00, silhouette=0.9792, CH=5167.40
+[2026-07-12 00:11:10] INFO -   K=3: inertia=18493.07, silhouette=0.4838, CH=8375.48
+[2026-07-12 00:11:11] INFO -   K=4: inertia=11827.95, silhouette=0.5260, CH=10398.27
+[2026-07-12 00:11:12] INFO -   K=5: inertia=9740.92, silhouette=0.5387, CH=9944.51
+[2026-07-12 00:11:13] INFO -   K=6: inertia=8081.29, silhouette=0.4673, CH=9953.30
+[2026-07-12 00:11:14] INFO -   K=7: inertia=6624.32, silhouette=0.4702, CH=10443.45
+[2026-07-12 00:11:15] INFO -   K=8: inertia=5407.23, silhouette=0.4702, CH=11250.54
+[2026-07-12 00:11:16] INFO -   K=9: inertia=4438.82, silhouette=0.4785, CH=12232.83
+[2026-07-12 00:11:17] INFO -   K=10: inertia=3844.75, silhouette=0.4397, CH=12704.81
+[2026-07-12 00:11:17] INFO - 自动选择最优 K=5 (silhouette=0.5387)
+[2026-07-12 00:11:17] INFO - 肘部法则图已保存: F:\Working\作业\711\keshe\reports\figures\mining\cluster_elbow.png
+[2026-07-12 00:11:17] INFO - KMeans 训练完成: K=5
+[2026-07-12 00:11:17] INFO -   簇 0: 930 个样本 (10.5%)
+[2026-07-12 00:11:17] INFO -   簇 1: 3473 个样本 (39.1%)
+[2026-07-12 00:11:17] INFO -   簇 2: 4403 个样本 (49.5%)
+[2026-07-12 00:11:17] INFO -   簇 3: 2 个样本 (0.0%)
+[2026-07-12 00:11:17] INFO -   簇 4: 83 个样本 (0.9%)
+[2026-07-12 00:11:19] INFO - 轮廓分析图已保存: F:\Working\作业\711\keshe\reports\figures\mining\cluster_silhouette.png
+[2026-07-12 00:11:20] INFO - PCA 可视化已保存: F:\Working\作业\711\keshe\reports\figures\mining\cluster_pca.png
+[2026-07-12 00:11:20] INFO - 簇大小分布图已保存: F:\Working\作业\711\keshe\reports\figures\mining\cluster_size.png
+[2026-07-12 00:11:20] INFO - 簇特征剖面图已保存: F:\Working\作业\711\keshe\reports\figures\mining\cluster_profile.png
+[2026-07-12 00:11:20] INFO - 聚类解读表已生成: 5 个簇
+[2026-07-12 00:11:20] INFO - 聚类摘要已保存: F:\Working\作业\711\keshe\reports\figures\mining\cluster_summary.csv
+[2026-07-12 00:11:20] INFO - 模型已保存: F:\Working\作业\711\keshe\reports\figures\mining\kmeans_model.joblib, F:\Working\作业\711\keshe\reports\figures\mining\kmeans_scaler.joblib, F:\Working\作业\711\keshe\reports\figures\mining\kmeans_pca.joblib
+[2026-07-12 00:11:20] INFO - 聚类分析完成: K=5
+[2026-07-12 00:11:20] INFO - 
+[Step 5/8] 分类分析...
+[2026-07-12 00:11:20] INFO - 评估分类可行性...
+[2026-07-12 00:11:20] INFO - 分类可行性评估完成:
+                  目标变量                                          描述 可行性                   原因   正例数   负例数    正例占比    不平衡度                                            泄露特征  可用特征数
+0     is_high_discount                             高折扣商品（折扣率高于中位数）  可行                       4323  4568  0.4862  0.9464  source_discount_rate, calculated_discount_rate     13
+1        is_high_price                             高价格商品（市场价高于中位数）  可行                       4351  4540  0.4894  0.9584                   market_price, promotion_price     13
+2    has_quality_issue                 存在质量问题（data_quality_flag非空）  可行                       7502  1389  0.8438  0.1852                                                     15
+3  discount_consistent  折扣一致（discount_consistency_flag为consistent）  困难  类别极度不平衡（正例占比=97.1%）  8634   257  0.9711  0.0298                                                     15
+[2026-07-12 00:11:20] INFO - 选择目标变量: is_high_discount (高折扣商品（折扣率高于中位数）)
+[2026-07-12 00:11:20] WARNING - 删除 7659 行含缺失值的数据
+[2026-07-12 00:11:20] INFO - 数据切分完成: 训练集 985 行, 测试集 247 行
+[2026-07-12 00:11:20] INFO - 特征: 7 数值 + 8 类别 = 15 列
+[2026-07-12 00:11:20] INFO - 训练模型: LogisticRegression...
+[2026-07-12 00:11:20] INFO -   LogisticRegression: accuracy=0.9919, f1=0.9933, roc_auc=0.9999310154525387
+[2026-07-12 00:11:20] INFO - 训练模型: DecisionTree...
+[2026-07-12 00:11:20] INFO -   DecisionTree: accuracy=1.0000, f1=1.0000, roc_auc=1.0
+[2026-07-12 00:11:20] INFO - 训练模型: RandomForest...
+[2026-07-12 00:11:20] INFO -   RandomForest: accuracy=1.0000, f1=1.0000, roc_auc=1.0
+[2026-07-12 00:11:20] INFO - 最佳模型: DecisionTree (F1=1.0000)
+[2026-07-12 00:11:20] INFO - 最佳模型已保存: F:\Working\作业\711\keshe\reports\figures\mining\best_classifier_DecisionTree.joblib
+[2026-07-12 00:11:20] INFO - 混淆矩阵已保存: F:\Working\作业\711\keshe\reports\figures\mining\confusion_matrix.png
+[2026-07-12 00:11:20] INFO - ROC 曲线已保存: F:\Working\作业\711\keshe\reports\figures\mining\roc_curve.png
+[2026-07-12 00:11:20] WARNING - 特征名数量 (15) 与重要性数量 (702) 不匹配
+[2026-07-12 00:11:21] INFO - 特征重要性图已保存: F:\Working\作业\711\keshe\reports\figures\mining\feature_importance.png
+[2026-07-12 00:11:21] INFO - 模型对比图已保存: F:\Working\作业\711\keshe\reports\figures\mining\model_comparison.png
+[2026-07-12 00:11:21] INFO - 分类分析完成: 最佳模型=DecisionTree
+[2026-07-12 00:11:21] INFO - 
+[Step 6/8] 关联规则分析...
+[2026-07-12 00:11:21] INFO - 准备事务数据，类别列: ['category_name', 'price_level_name', 'discount_type', 'stock_status', 'discount_consistency_flag']
+[2026-07-12 00:11:21] INFO - 事务编码完成: 8891 个事务, 38 个商品, 平均每事务 5.00 项
+[2026-07-12 00:11:21] INFO - 挖掘频繁项集 (min_support=0.02)...
+[2026-07-12 00:11:21] INFO - 发现 277 个频繁项集 (最大长度=5)
+[2026-07-12 00:11:21] INFO - 最高支持度: 0.9711
+[2026-07-12 00:11:21] INFO - 生成关联规则 (min_confidence=0.5, min_lift=1.0)...
+[2026-07-12 00:11:21] INFO - 生成 601 条规则 (min_lift=1.0)
+[2026-07-12 00:11:21] INFO - 长度过滤: 601 -> 477 (max_len=4)
+[2026-07-12 00:11:21] INFO - Lift 过滤: 477 -> 477
+[2026-07-12 00:11:21] INFO - 筛选后剩余 477 条规则 (0 条平凡规则)
+[2026-07-12 00:11:22] INFO - 关联规则图已保存: F:\Working\作业\711\keshe\reports\figures\mining\association_rules.png
+[2026-07-12 00:11:22] INFO - 关联规则分析完成: 601 条规则, 筛选后 477 条
+[2026-07-12 00:11:22] INFO - 关联规则分析完成: 477 条规则
+[2026-07-12 00:11:22] INFO - 
+[Step 7/8] 数据泄露检查...
+[2026-07-12 00:11:22] INFO - ==================================================
+[2026-07-12 00:11:22] INFO - 开始数据泄露检查
+[2026-07-12 00:11:22] INFO - ==================================================
+[2026-07-12 00:11:22] INFO - 未检测到直接泄露
+[2026-07-12 00:11:22] WARNING - 检测到 4 个间接泄露 (目标=is_high_discount)
+[2026-07-12 00:11:22] INFO - 预处理泄露检查（概念性）：
+[2026-07-12 00:11:22] INFO -   - 确保 StandardScaler 在训练集上拟合，再转换测试集
+[2026-07-12 00:11:22] INFO -   - 确保缺失值填充使用训练集的统计量
+[2026-07-12 00:11:22] INFO -   - 确保特征选择不基于全数据集信息
+[2026-07-12 00:11:22] INFO -   - 推荐使用 Pipeline 和 ColumnTransformer 自动管理
+[2026-07-12 00:11:22] INFO - 切分检查通过：训练集和测试集无重叠
+[2026-07-12 00:11:22] INFO - 泄露检查完成: 4 个问题, 整体风险: 中
+[2026-07-12 00:11:22] INFO - 泄露检查报告已保存: F:\Working\作业\711\keshe\reports\data_quality\leakage_check_report.xlsx
+[2026-07-12 00:11:22] INFO - 
+[Step 8/8] 保存模型与生成报告...
+[2026-07-12 00:11:22] INFO - 模型元数据已保存: F:\Working\作业\711\keshe\reports\figures\mining\model_metadata.json
+[2026-07-12 00:11:22] INFO - 挖掘汇总报告已保存: F:\Working\作业\711\keshe\reports\mining_summary_report.md
+[2026-07-12 00:11:22] INFO - 
+============================================================
+[2026-07-12 00:11:22] INFO -   第四阶段挖掘分析完成！
+[2026-07-12 00:11:22] INFO -   耗时: 15.49 秒
+[2026-07-12 00:11:22] INFO -   数据: 8891 行 x 23 列
+[2026-07-12 00:11:22] INFO -   聚类: ✓ (K=5)
+[2026-07-12 00:11:22] INFO -   分类: ✓
+[2026-07-12 00:11:22] INFO -   关联规则: ✓ (477 条)
+[2026-07-12 00:11:22] INFO - ============================================================
+[2026-07-12 00:12:29] INFO - ============================================================
+[2026-07-12 00:12:29] INFO -   第四阶段：数据挖掘分析
+[2026-07-12 00:12:29] INFO - ============================================================
+[2026-07-12 00:12:29] INFO - 
+[Step 1/8] 加载宽表数据...
+[2026-07-12 00:12:29] INFO - 已加载宽表: 8891 行, 22 列 来自: F:\Working\作业\711\keshe\data\warehouse\marts\product_analysis_wide_table.csv
+[2026-07-12 00:12:29] INFO - 
+[Step 2/8] 检查建模数据质量...
+[2026-07-12 00:12:29] INFO - 开始检查建模数据...
+[2026-07-12 00:12:29] INFO - 行数: 8891, 列数: 22
+[2026-07-12 00:12:29] INFO - 数值列: 11, 类别列: 11
+[2026-07-12 00:12:29] INFO - 内存占用: 7.92 MB
+[2026-07-12 00:12:29] INFO - 
+[Step 3/8] 特征工程...
+[2026-07-12 00:12:29] INFO - 准备特征 (Option A)...
+[2026-07-12 00:12:29] INFO - 缺失值数量（处理前）: 1008
+[2026-07-12 00:12:29] INFO -   列 'market_price' 缺失值以中位数 658.0000 填充
+[2026-07-12 00:12:29] INFO -   列 'promotion_price' 缺失值以中位数 248.0000 填充
+[2026-07-12 00:12:29] INFO -   列 'source_discount_rate' 缺失值以中位数 0.3896 填充
+[2026-07-12 00:12:29] INFO -   列 'calculated_discount_rate' 缺失值以中位数 0.3886 填充
+[2026-07-12 00:12:29] INFO -   列 'discount_amount' 缺失值以中位数 389.0000 填充
+[2026-07-12 00:12:29] INFO -   列 'price_reduction_rate' 缺失值以中位数 0.6114 填充
+[2026-07-12 00:12:29] INFO - 最终特征矩阵: 8891 行 x 7 列
+[2026-07-12 00:12:29] INFO - 特征列: ['market_price', 'promotion_price', 'source_discount_rate', 'calculated_discount_rate', 'discount_amount', 'price_reduction_rate', 'quality_issue_count']
+[2026-07-12 00:12:29] INFO - 准备特征 (Option B)...
+[2026-07-12 00:12:29] INFO - 缺失值数量（处理前）: 8656
+[2026-07-12 00:12:29] INFO -   列 'market_price' 缺失值以中位数 658.0000 填充
+[2026-07-12 00:12:29] INFO -   列 'promotion_price' 缺失值以中位数 248.0000 填充
+[2026-07-12 00:12:29] INFO -   列 'source_discount_rate' 缺失值以中位数 0.3896 填充
+[2026-07-12 00:12:29] INFO -   列 'calculated_discount_rate' 缺失值以中位数 0.3886 填充
+[2026-07-12 00:12:29] INFO -   列 'discount_amount' 缺失值以中位数 389.0000 填充
+[2026-07-12 00:12:29] INFO -   列 'price_reduction_rate' 缺失值以中位数 0.6114 填充
+[2026-07-12 00:12:29] INFO -   列 'stock_quantity' 缺失值以中位数 5000.0000 填充
+[2026-07-12 00:12:29] INFO - 最终特征矩阵: 8891 行 x 8 列
+[2026-07-12 00:12:29] INFO - 特征列: ['market_price', 'promotion_price', 'source_discount_rate', 'calculated_discount_rate', 'discount_amount', 'price_reduction_rate', 'stock_quantity', 'quality_issue_count']
+[2026-07-12 00:12:29] INFO - 建模数据报告已保存: F:\Working\作业\711\keshe\reports\data_quality\modeling_data_report.xlsx
+[2026-07-12 00:12:29] INFO - 特征工程完成 (Option A): 7 个特征
+[2026-07-12 00:12:29] INFO - 特征工程完成 (Option B): 8 个特征
+[2026-07-12 00:12:29] INFO - 
+[Step 4/8] 聚类分析...
+[2026-07-12 00:12:29] INFO - 开始聚类分析，特征列: ['market_price', 'promotion_price', 'source_discount_rate', 'calculated_discount_rate', 'discount_amount', 'price_reduction_rate']
+[2026-07-12 00:12:29] WARNING - 特征矩阵包含 1008 个 NaN 值，使用中位数填充
+[2026-07-12 00:12:29] INFO - NaN 值填充完成
+[2026-07-12 00:12:29] INFO - 特征矩阵标准化完成: (8891, 6)
+[2026-07-12 00:12:31] INFO -   K=2: inertia=33735.00, silhouette=0.9792, CH=5167.40
+[2026-07-12 00:12:32] INFO -   K=3: inertia=18493.07, silhouette=0.4838, CH=8375.48
+[2026-07-12 00:12:32] INFO -   K=4: inertia=11827.95, silhouette=0.5260, CH=10398.27
+[2026-07-12 00:12:33] INFO -   K=5: inertia=9740.92, silhouette=0.5387, CH=9944.51
+[2026-07-12 00:12:34] INFO -   K=6: inertia=8081.29, silhouette=0.4673, CH=9953.30
+[2026-07-12 00:12:35] INFO -   K=7: inertia=6624.32, silhouette=0.4702, CH=10443.45
+[2026-07-12 00:12:36] INFO -   K=8: inertia=5407.23, silhouette=0.4702, CH=11250.54
+[2026-07-12 00:12:37] INFO -   K=9: inertia=4438.82, silhouette=0.4785, CH=12232.83
+[2026-07-12 00:12:38] INFO -   K=10: inertia=3844.75, silhouette=0.4397, CH=12704.81
+[2026-07-12 00:12:38] INFO - 自动选择最优 K=5 (silhouette=0.5387)
+[2026-07-12 00:12:38] INFO - 肘部法则图已保存: F:\Working\作业\711\keshe\reports\figures\mining\cluster_elbow.png
+[2026-07-12 00:12:38] INFO - KMeans 训练完成: K=5
+[2026-07-12 00:12:38] INFO -   簇 0: 930 个样本 (10.5%)
+[2026-07-12 00:12:38] INFO -   簇 1: 3473 个样本 (39.1%)
+[2026-07-12 00:12:38] INFO -   簇 2: 4403 个样本 (49.5%)
+[2026-07-12 00:12:38] INFO -   簇 3: 2 个样本 (0.0%)
+[2026-07-12 00:12:38] INFO -   簇 4: 83 个样本 (0.9%)
+[2026-07-12 00:12:40] INFO - 轮廓分析图已保存: F:\Working\作业\711\keshe\reports\figures\mining\cluster_silhouette.png
+[2026-07-12 00:12:41] INFO - PCA 可视化已保存: F:\Working\作业\711\keshe\reports\figures\mining\cluster_pca.png
+[2026-07-12 00:12:41] INFO - 簇大小分布图已保存: F:\Working\作业\711\keshe\reports\figures\mining\cluster_size.png
+[2026-07-12 00:12:41] INFO - 簇特征剖面图已保存: F:\Working\作业\711\keshe\reports\figures\mining\cluster_profile.png
+[2026-07-12 00:12:41] INFO - 聚类解读表已生成: 5 个簇
+[2026-07-12 00:12:41] INFO - 聚类摘要已保存: F:\Working\作业\711\keshe\reports\figures\mining\cluster_summary.csv
+[2026-07-12 00:12:41] INFO - 模型已保存: F:\Working\作业\711\keshe\reports\figures\mining\kmeans_model.joblib, F:\Working\作业\711\keshe\reports\figures\mining\kmeans_scaler.joblib, F:\Working\作业\711\keshe\reports\figures\mining\kmeans_pca.joblib
+[2026-07-12 00:12:41] INFO - 聚类分析完成: K=5
+[2026-07-12 00:12:41] INFO - 
+[Step 5/8] 分类分析...
+[2026-07-12 00:12:41] INFO - 评估分类可行性...
+[2026-07-12 00:12:41] INFO - 分类可行性评估完成:
+                  目标变量                                          描述 可行性                   原因   正例数   负例数    正例占比    不平衡度                                            泄露特征  可用特征数
+0     is_high_discount                             高折扣商品（折扣率高于中位数）  可行                       4323  4568  0.4862  0.9464  source_discount_rate, calculated_discount_rate     13
+1        is_high_price                             高价格商品（市场价高于中位数）  可行                       4351  4540  0.4894  0.9584                   market_price, promotion_price     13
+2    has_quality_issue                 存在质量问题（data_quality_flag非空）  可行                       7502  1389  0.8438  0.1852                                                     15
+3  discount_consistent  折扣一致（discount_consistency_flag为consistent）  困难  类别极度不平衡（正例占比=97.1%）  8634   257  0.9711  0.0298                                                     15
+[2026-07-12 00:12:41] INFO - 选择目标变量: is_high_discount (高折扣商品（折扣率高于中位数）)
+[2026-07-12 00:12:41] WARNING - 删除 7659 行含缺失值的数据
+[2026-07-12 00:12:41] INFO - 数据切分完成: 训练集 985 行, 测试集 247 行
+[2026-07-12 00:12:41] INFO - 特征: 7 数值 + 8 类别 = 15 列
+[2026-07-12 00:12:41] INFO - 训练模型: LogisticRegression...
+[2026-07-12 00:12:41] INFO -   LogisticRegression: accuracy=0.9919, f1=0.9933, roc_auc=0.9999310154525387
+[2026-07-12 00:12:41] INFO - 训练模型: DecisionTree...
+[2026-07-12 00:12:41] INFO -   DecisionTree: accuracy=1.0000, f1=1.0000, roc_auc=1.0
+[2026-07-12 00:12:41] INFO - 训练模型: RandomForest...
+[2026-07-12 00:12:41] INFO -   RandomForest: accuracy=1.0000, f1=1.0000, roc_auc=1.0
+[2026-07-12 00:12:41] INFO - 最佳模型: DecisionTree (F1=1.0000)
+[2026-07-12 00:12:41] INFO - 最佳模型已保存: F:\Working\作业\711\keshe\reports\figures\mining\best_classifier_DecisionTree.joblib
+[2026-07-12 00:12:41] INFO - 混淆矩阵已保存: F:\Working\作业\711\keshe\reports\figures\mining\confusion_matrix.png
+[2026-07-12 00:12:41] INFO - ROC 曲线已保存: F:\Working\作业\711\keshe\reports\figures\mining\roc_curve.png
+[2026-07-12 00:12:41] INFO - 特征名数量 (15) 与模型特征数 (702) 不匹配，使用 OneHotEncoder 展开后的特征名
+[2026-07-12 00:12:42] INFO - 特征重要性图已保存: F:\Working\作业\711\keshe\reports\figures\mining\feature_importance.png
+[2026-07-12 00:12:42] INFO - 模型对比图已保存: F:\Working\作业\711\keshe\reports\figures\mining\model_comparison.png
+[2026-07-12 00:12:42] INFO - 分类分析完成: 最佳模型=DecisionTree
+[2026-07-12 00:12:42] INFO - 
+[Step 6/8] 关联规则分析...
+[2026-07-12 00:12:42] INFO - 准备事务数据，类别列: ['category_name', 'price_level_name', 'discount_type', 'stock_status', 'discount_consistency_flag']
+[2026-07-12 00:12:42] INFO - 事务编码完成: 8891 个事务, 38 个商品, 平均每事务 5.00 项
+[2026-07-12 00:12:42] INFO - 挖掘频繁项集 (min_support=0.02)...
+[2026-07-12 00:12:42] INFO - 发现 277 个频繁项集 (最大长度=5)
+[2026-07-12 00:12:42] INFO - 最高支持度: 0.9711
+[2026-07-12 00:12:42] INFO - 生成关联规则 (min_confidence=0.5, min_lift=1.0)...
+[2026-07-12 00:12:42] INFO - 生成 601 条规则 (min_lift=1.0)
+[2026-07-12 00:12:42] INFO - 长度过滤: 601 -> 477 (max_len=4)
+[2026-07-12 00:12:42] INFO - Lift 过滤: 477 -> 477
+[2026-07-12 00:12:42] INFO - 筛选后剩余 477 条规则 (0 条平凡规则)
+[2026-07-12 00:12:43] INFO - 关联规则图已保存: F:\Working\作业\711\keshe\reports\figures\mining\association_rules.png
+[2026-07-12 00:12:43] INFO - 关联规则分析完成: 601 条规则, 筛选后 477 条
+[2026-07-12 00:12:43] INFO - 关联规则分析完成: 477 条规则
+[2026-07-12 00:12:43] INFO - 
+[Step 7/8] 数据泄露检查...
+[2026-07-12 00:12:43] INFO - ==================================================
+[2026-07-12 00:12:43] INFO - 开始数据泄露检查
+[2026-07-12 00:12:43] INFO - ==================================================
+[2026-07-12 00:12:43] INFO - 未检测到直接泄露
+[2026-07-12 00:12:43] WARNING - 检测到 4 个间接泄露 (目标=is_high_discount)
+[2026-07-12 00:12:43] INFO - 预处理泄露检查（概念性）：
+[2026-07-12 00:12:43] INFO -   - 确保 StandardScaler 在训练集上拟合，再转换测试集
+[2026-07-12 00:12:43] INFO -   - 确保缺失值填充使用训练集的统计量
+[2026-07-12 00:12:43] INFO -   - 确保特征选择不基于全数据集信息
+[2026-07-12 00:12:43] INFO -   - 推荐使用 Pipeline 和 ColumnTransformer 自动管理
+[2026-07-12 00:12:43] INFO - 切分检查通过：训练集和测试集无重叠
+[2026-07-12 00:12:43] INFO - 泄露检查完成: 4 个问题, 整体风险: 中
+[2026-07-12 00:12:43] INFO - 泄露检查报告已保存: F:\Working\作业\711\keshe\reports\data_quality\leakage_check_report.xlsx
+[2026-07-12 00:12:43] INFO - 
+[Step 8/8] 保存模型与生成报告...
+[2026-07-12 00:12:43] INFO - 模型元数据已保存: F:\Working\作业\711\keshe\reports\figures\mining\model_metadata.json
+[2026-07-12 00:12:43] INFO - 挖掘汇总报告已保存: F:\Working\作业\711\keshe\reports\mining_summary_report.md
+[2026-07-12 00:12:43] INFO - 
+============================================================
+[2026-07-12 00:12:43] INFO -   第四阶段挖掘分析完成！
+[2026-07-12 00:12:43] INFO -   耗时: 14.23 秒
+[2026-07-12 00:12:43] INFO -   数据: 8891 行 x 23 列
+[2026-07-12 00:12:43] INFO -   聚类: ✓ (K=5)
+[2026-07-12 00:12:43] INFO -   分类: ✓
+[2026-07-12 00:12:43] INFO -   关联规则: ✓ (477 条)
+[2026-07-12 00:12:43] INFO - ============================================================
+[2026-07-12 00:14:26] INFO - ============================================================
+[2026-07-12 00:14:26] INFO -   第四阶段：数据挖掘分析
+[2026-07-12 00:14:26] INFO - ============================================================
+[2026-07-12 00:14:26] INFO - 
+[Step 1/8] 加载宽表数据...
+[2026-07-12 00:14:26] INFO - 已加载宽表: 8891 行, 22 列 来自: F:\Working\作业\711\keshe\data\warehouse\marts\product_analysis_wide_table.csv
+[2026-07-12 00:14:26] INFO - 
+[Step 2/8] 检查建模数据质量...
+[2026-07-12 00:14:26] INFO - 开始检查建模数据...
+[2026-07-12 00:14:26] INFO - 行数: 8891, 列数: 22
+[2026-07-12 00:14:26] INFO - 数值列: 11, 类别列: 11
+[2026-07-12 00:14:26] INFO - 内存占用: 7.92 MB
+[2026-07-12 00:14:26] INFO - 
+[Step 3/8] 特征工程...
+[2026-07-12 00:14:26] INFO - 准备特征 (Option A)...
+[2026-07-12 00:14:26] INFO - 缺失值数量（处理前）: 1008
+[2026-07-12 00:14:26] INFO -   列 'market_price' 缺失值以中位数 658.0000 填充
+[2026-07-12 00:14:26] INFO -   列 'promotion_price' 缺失值以中位数 248.0000 填充
+[2026-07-12 00:14:26] INFO -   列 'source_discount_rate' 缺失值以中位数 0.3896 填充
+[2026-07-12 00:14:26] INFO -   列 'calculated_discount_rate' 缺失值以中位数 0.3886 填充
+[2026-07-12 00:14:26] INFO -   列 'discount_amount' 缺失值以中位数 389.0000 填充
+[2026-07-12 00:14:26] INFO -   列 'price_reduction_rate' 缺失值以中位数 0.6114 填充
+[2026-07-12 00:14:26] INFO - 最终特征矩阵: 8891 行 x 7 列
+[2026-07-12 00:14:26] INFO - 特征列: ['market_price', 'promotion_price', 'source_discount_rate', 'calculated_discount_rate', 'discount_amount', 'price_reduction_rate', 'quality_issue_count']
+[2026-07-12 00:14:26] INFO - 准备特征 (Option B)...
+[2026-07-12 00:14:26] INFO - 缺失值数量（处理前）: 8656
+[2026-07-12 00:14:26] INFO -   列 'market_price' 缺失值以中位数 658.0000 填充
+[2026-07-12 00:14:26] INFO -   列 'promotion_price' 缺失值以中位数 248.0000 填充
+[2026-07-12 00:14:26] INFO -   列 'source_discount_rate' 缺失值以中位数 0.3896 填充
+[2026-07-12 00:14:26] INFO -   列 'calculated_discount_rate' 缺失值以中位数 0.3886 填充
+[2026-07-12 00:14:26] INFO -   列 'discount_amount' 缺失值以中位数 389.0000 填充
+[2026-07-12 00:14:26] INFO -   列 'price_reduction_rate' 缺失值以中位数 0.6114 填充
+[2026-07-12 00:14:26] INFO -   列 'stock_quantity' 缺失值以中位数 5000.0000 填充
+[2026-07-12 00:14:26] INFO - 最终特征矩阵: 8891 行 x 8 列
+[2026-07-12 00:14:26] INFO - 特征列: ['market_price', 'promotion_price', 'source_discount_rate', 'calculated_discount_rate', 'discount_amount', 'price_reduction_rate', 'stock_quantity', 'quality_issue_count']
+[2026-07-12 00:14:26] INFO - 建模数据报告已保存: F:\Working\作业\711\keshe\reports\data_quality\modeling_data_report.xlsx
+[2026-07-12 00:14:26] INFO - 特征工程完成 (Option A): 7 个特征
+[2026-07-12 00:14:26] INFO - 特征工程完成 (Option B): 8 个特征
+[2026-07-12 00:14:26] INFO - 
+[Step 4/8] 聚类分析...
+[2026-07-12 00:14:26] INFO - 聚类特征: ['promotion_price', 'source_discount_rate', 'discount_amount', 'price_reduction_rate']
+[2026-07-12 00:14:26] INFO - 开始聚类分析，特征列: ['promotion_price', 'source_discount_rate', 'discount_amount', 'price_reduction_rate']
+[2026-07-12 00:14:26] WARNING - 特征矩阵包含 637 个 NaN 值，使用中位数填充
+[2026-07-12 00:14:26] INFO - NaN 值填充完成
+[2026-07-12 00:14:26] INFO - 特征矩阵标准化完成: (8891, 4)
+[2026-07-12 00:14:28] INFO -   K=2: inertia=23025.68, silhouette=0.9787, CH=4840.38
+[2026-07-12 00:14:29] INFO -   K=3: inertia=12840.73, silhouette=0.4832, CH=7864.24
+[2026-07-12 00:14:30] INFO -   K=4: inertia=8410.74, silhouette=0.5241, CH=9563.61
+[2026-07-12 00:14:31] INFO -   K=5: inertia=6772.21, silhouette=0.5254, CH=9444.78
+[2026-07-12 00:14:32] INFO -   K=6: inertia=5708.07, silhouette=0.4469, CH=9294.83
+[2026-07-12 00:14:33] INFO -   K=7: inertia=4683.91, silhouette=0.4630, CH=9761.75
+[2026-07-12 00:14:34] INFO -   K=8: inertia=3829.88, silhouette=0.4639, CH=10514.85
+[2026-07-12 00:14:35] INFO -   K=9: inertia=3039.39, silhouette=0.4770, CH=11881.07
+[2026-07-12 00:14:36] INFO -   K=10: inertia=2660.35, silhouette=0.4392, CH=12204.94
+[2026-07-12 00:14:36] INFO - 自动选择最优 K=5 (silhouette=0.5254)
+[2026-07-12 00:14:36] INFO - 肘部法则图已保存: F:\Working\作业\711\keshe\reports\figures\mining\cluster_elbow.png
+[2026-07-12 00:14:36] INFO - KMeans 训练完成: K=5
+[2026-07-12 00:14:36] INFO -   簇 0: 3539 个样本 (39.8%)
+[2026-07-12 00:14:36] INFO -   簇 1: 935 个样本 (10.5%)
+[2026-07-12 00:14:36] INFO -   簇 2: 2 个样本 (0.0%)
+[2026-07-12 00:14:36] INFO -   簇 3: 4413 个样本 (49.6%)
+[2026-07-12 00:14:36] INFO -   簇 4: 2 个样本 (0.0%)
+[2026-07-12 00:14:38] INFO - 轮廓分析图已保存: F:\Working\作业\711\keshe\reports\figures\mining\cluster_silhouette.png
+[2026-07-12 00:14:38] INFO - PCA 可视化已保存: F:\Working\作业\711\keshe\reports\figures\mining\cluster_pca.png
+[2026-07-12 00:14:38] INFO - 簇大小分布图已保存: F:\Working\作业\711\keshe\reports\figures\mining\cluster_size.png
+[2026-07-12 00:14:38] INFO - 簇特征剖面图已保存: F:\Working\作业\711\keshe\reports\figures\mining\cluster_profile.png
+[2026-07-12 00:14:38] INFO - 聚类解读表已生成: 5 个簇
+[2026-07-12 00:14:38] INFO - 聚类摘要已保存: F:\Working\作业\711\keshe\reports\figures\mining\cluster_summary.csv
+[2026-07-12 00:14:38] INFO - 模型已保存: F:\Working\作业\711\keshe\reports\figures\mining\kmeans_model.joblib, F:\Working\作业\711\keshe\reports\figures\mining\kmeans_scaler.joblib, F:\Working\作业\711\keshe\reports\figures\mining\kmeans_pca.joblib
+[2026-07-12 00:14:38] INFO - 聚类分析完成: K=5
+[2026-07-12 00:14:38] INFO - 
+[Step 5/8] 分类分析...
+[2026-07-12 00:14:38] INFO - 评估分类可行性...
+[2026-07-12 00:14:38] INFO - 分类可行性评估完成:
+                  目标变量                                          描述 可行性                   原因   正例数   负例数    正例占比    不平衡度                                            泄露特征  可用特征数
+0     is_high_discount                             高折扣商品（折扣率高于中位数）  可行                       4323  4568  0.4862  0.9464  source_discount_rate, calculated_discount_rate     13
+1        is_high_price                             高价格商品（市场价高于中位数）  可行                       4351  4540  0.4894  0.9584                   market_price, promotion_price     13
+2    has_quality_issue                 存在质量问题（data_quality_flag非空）  可行                       7502  1389  0.8438  0.1852                                                     15
+3  discount_consistent  折扣一致（discount_consistency_flag为consistent）  困难  类别极度不平衡（正例占比=97.1%）  8634   257  0.9711  0.0298                                                     15
+[2026-07-12 00:14:38] INFO - 选择目标变量: is_high_discount (高折扣商品（折扣率高于中位数）)
+[2026-07-12 00:14:39] WARNING - 删除 7659 行含缺失值的数据
+[2026-07-12 00:14:39] INFO - 数据切分完成: 训练集 985 行, 测试集 247 行
+[2026-07-12 00:14:39] INFO - 特征: 7 数值 + 8 类别 = 15 列
+[2026-07-12 00:14:39] INFO - 训练模型: LogisticRegression...
+[2026-07-12 00:14:39] INFO -   LogisticRegression: accuracy=0.9919, f1=0.9933, roc_auc=0.9999310154525387
+[2026-07-12 00:14:39] INFO - 训练模型: DecisionTree...
+[2026-07-12 00:14:39] INFO -   DecisionTree: accuracy=1.0000, f1=1.0000, roc_auc=1.0
+[2026-07-12 00:14:39] INFO - 训练模型: RandomForest...
+[2026-07-12 00:14:39] INFO -   RandomForest: accuracy=1.0000, f1=1.0000, roc_auc=1.0
+[2026-07-12 00:14:39] INFO - 最佳模型: DecisionTree (F1=1.0000)
+[2026-07-12 00:14:39] INFO - 最佳模型已保存: F:\Working\作业\711\keshe\reports\figures\mining\best_classifier_DecisionTree.joblib
+[2026-07-12 00:14:39] INFO - 混淆矩阵已保存: F:\Working\作业\711\keshe\reports\figures\mining\confusion_matrix.png
+[2026-07-12 00:14:39] INFO - ROC 曲线已保存: F:\Working\作业\711\keshe\reports\figures\mining\roc_curve.png
+[2026-07-12 00:14:39] INFO - 特征名数量 (15) 与模型特征数 (702) 不匹配，使用 OneHotEncoder 展开后的特征名
+[2026-07-12 00:14:39] INFO - 特征重要性图已保存: F:\Working\作业\711\keshe\reports\figures\mining\feature_importance.png
+[2026-07-12 00:14:40] INFO - 模型对比图已保存: F:\Working\作业\711\keshe\reports\figures\mining\model_comparison.png
+[2026-07-12 00:14:40] INFO - 分类分析完成: 最佳模型=DecisionTree
+[2026-07-12 00:14:40] INFO - 
+[Step 6/8] 关联规则分析...
+[2026-07-12 00:14:40] INFO - 准备事务数据，类别列: ['category_name', 'price_level_name', 'discount_type', 'stock_status', 'discount_consistency_flag']
+[2026-07-12 00:14:40] INFO - 事务编码完成: 8891 个事务, 38 个商品, 平均每事务 5.00 项
+[2026-07-12 00:14:40] INFO - 挖掘频繁项集 (min_support=0.02)...
+[2026-07-12 00:14:40] INFO - 发现 277 个频繁项集 (最大长度=5)
+[2026-07-12 00:14:40] INFO - 最高支持度: 0.9711
+[2026-07-12 00:14:40] INFO - 生成关联规则 (min_confidence=0.5, min_lift=1.0)...
+[2026-07-12 00:14:40] INFO - 生成 601 条规则 (min_lift=1.0)
+[2026-07-12 00:14:40] INFO - 长度过滤: 601 -> 477 (max_len=4)
+[2026-07-12 00:14:40] INFO - Lift 过滤: 477 -> 477
+[2026-07-12 00:14:40] INFO - 筛选后剩余 477 条规则 (0 条平凡规则)
+[2026-07-12 00:14:41] INFO - 关联规则图已保存: F:\Working\作业\711\keshe\reports\figures\mining\association_rules.png
+[2026-07-12 00:14:41] INFO - 关联规则分析完成: 601 条规则, 筛选后 477 条
+[2026-07-12 00:14:41] INFO - 关联规则分析完成: 477 条规则
+[2026-07-12 00:14:41] INFO - 
+[Step 7/8] 数据泄露检查...
+[2026-07-12 00:14:41] INFO - ==================================================
+[2026-07-12 00:14:41] INFO - 开始数据泄露检查
+[2026-07-12 00:14:41] INFO - ==================================================
+[2026-07-12 00:14:41] INFO - 未检测到直接泄露
+[2026-07-12 00:14:41] WARNING - 检测到 4 个间接泄露 (目标=is_high_discount)
+[2026-07-12 00:14:41] INFO - 预处理泄露检查（概念性）：
+[2026-07-12 00:14:41] INFO -   - 确保 StandardScaler 在训练集上拟合，再转换测试集
+[2026-07-12 00:14:41] INFO -   - 确保缺失值填充使用训练集的统计量
+[2026-07-12 00:14:41] INFO -   - 确保特征选择不基于全数据集信息
+[2026-07-12 00:14:41] INFO -   - 推荐使用 Pipeline 和 ColumnTransformer 自动管理
+[2026-07-12 00:14:41] INFO - 切分检查通过：训练集和测试集无重叠
+[2026-07-12 00:14:41] INFO - 泄露检查完成: 4 个问题, 整体风险: 中
+[2026-07-12 00:14:41] INFO - 泄露检查报告已保存: F:\Working\作业\711\keshe\reports\data_quality\leakage_check_report.xlsx
+[2026-07-12 00:14:41] INFO - 
+[Step 8/8] 保存模型与生成报告...
+[2026-07-12 00:14:41] INFO - 模型元数据已保存: F:\Working\作业\711\keshe\data\mining\models\model_metadata.json
+[2026-07-12 00:14:41] INFO - 挖掘汇总报告已保存: F:\Working\作业\711\keshe\reports\mining\数据挖掘结果总结.md
+[2026-07-12 00:14:41] INFO - 
+============================================================
+[2026-07-12 00:14:41] INFO -   第四阶段挖掘分析完成！
+[2026-07-12 00:14:41] INFO -   耗时: 14.88 秒
+[2026-07-12 00:14:41] INFO -   数据: 8891 行 x 23 列
+[2026-07-12 00:14:41] INFO -   聚类: ✓ (K=5)
+[2026-07-12 00:14:41] INFO -   分类: ✓
+[2026-07-12 00:14:41] INFO -   关联规则: ✓ (477 条)
+[2026-07-12 00:14:41] INFO - ============================================================
+[2026-07-12 00:27:32] INFO - ============================================================
+[2026-07-12 00:27:32] INFO -   第四阶段：数据挖掘分析
+[2026-07-12 00:27:32] INFO - ============================================================
+[2026-07-12 00:27:32] INFO - 
+[Step 1/8] 加载宽表数据...
+[2026-07-12 00:27:33] INFO - 已加载宽表: 8891 行, 22 列 来自: F:\Working\作业\711\keshe\data\warehouse\marts\product_analysis_wide_table.csv
+[2026-07-12 00:27:33] INFO - 
+[Step 2/8] 检查建模数据质量...
+[2026-07-12 00:27:33] INFO - 开始检查建模数据...
+[2026-07-12 00:27:33] INFO - 行数: 8891, 列数: 22
+[2026-07-12 00:27:33] INFO - 数值列: 10, 类别列: 12
+[2026-07-12 00:27:33] INFO - 内存占用: 8.87 MB
+[2026-07-12 00:27:33] INFO - 
+[Step 3/8] 特征工程...
+[2026-07-12 00:27:33] INFO - 准备特征 (Option A)...
+[2026-07-12 00:27:33] INFO - 缺失值数量（处理前）: 1008
+[2026-07-12 00:27:33] INFO -   列 'market_price' 缺失值以中位数 658.0000 填充
+[2026-07-12 00:27:33] INFO -   列 'promotion_price' 缺失值以中位数 248.0000 填充
+[2026-07-12 00:27:33] INFO -   列 'source_discount_rate' 缺失值以中位数 0.3896 填充
+[2026-07-12 00:27:33] INFO -   列 'calculated_discount_rate' 缺失值以中位数 0.3886 填充
+[2026-07-12 00:27:33] INFO -   列 'discount_amount' 缺失值以中位数 389.0000 填充
+[2026-07-12 00:27:33] INFO -   列 'price_reduction_rate' 缺失值以中位数 0.6114 填充
+[2026-07-12 00:27:33] INFO - 最终特征矩阵: 8891 行 x 7 列
+[2026-07-12 00:27:33] INFO - 特征列: ['market_price', 'promotion_price', 'source_discount_rate', 'calculated_discount_rate', 'discount_amount', 'price_reduction_rate', 'quality_issue_count']
+[2026-07-12 00:27:33] INFO - 准备特征 (Option B)...
+[2026-07-12 00:27:33] INFO - 缺失值数量（处理前）: 8656
+[2026-07-12 00:27:33] INFO -   列 'market_price' 缺失值以中位数 658.0000 填充
+[2026-07-12 00:27:33] INFO -   列 'promotion_price' 缺失值以中位数 248.0000 填充
+[2026-07-12 00:27:33] INFO -   列 'source_discount_rate' 缺失值以中位数 0.3896 填充
+[2026-07-12 00:27:33] INFO -   列 'calculated_discount_rate' 缺失值以中位数 0.3886 填充
+[2026-07-12 00:27:33] INFO -   列 'discount_amount' 缺失值以中位数 389.0000 填充
+[2026-07-12 00:27:33] INFO -   列 'price_reduction_rate' 缺失值以中位数 0.6114 填充
+[2026-07-12 00:27:33] INFO -   列 'stock_quantity' 缺失值以中位数 5000.0000 填充
+[2026-07-12 00:27:33] INFO - 最终特征矩阵: 8891 行 x 8 列
+[2026-07-12 00:27:33] INFO - 特征列: ['market_price', 'promotion_price', 'source_discount_rate', 'calculated_discount_rate', 'discount_amount', 'price_reduction_rate', 'stock_quantity', 'quality_issue_count']
+[2026-07-12 00:27:33] INFO - 建模数据报告已保存: F:\Working\作业\711\keshe\reports\data_quality\modeling_data_report.xlsx
+[2026-07-12 00:27:33] INFO - 特征工程完成 (Option A): 7 个特征
+[2026-07-12 00:27:33] INFO - 特征工程完成 (Option B): 8 个特征
+[2026-07-12 00:27:33] INFO - 
+[Step 4/8] 聚类分析...
+[2026-07-12 00:27:33] INFO - 聚类特征: ['promotion_price', 'source_discount_rate', 'discount_amount', 'price_reduction_rate']
+[2026-07-12 00:27:33] INFO - 开始聚类分析，特征列: ['promotion_price', 'source_discount_rate', 'discount_amount', 'price_reduction_rate']
+[2026-07-12 00:27:33] WARNING - 特征矩阵包含 637 个 NaN 值，使用中位数填充
+[2026-07-12 00:27:33] INFO - NaN 值填充完成
+[2026-07-12 00:27:33] INFO - 对以下列应用 log1p 变换: ['promotion_price', 'discount_amount']
+[2026-07-12 00:27:33] INFO - 已应用 log1p 变换到: ['promotion_price', 'discount_amount']
+[2026-07-12 00:27:33] INFO - 特征矩阵标准化完成: (8891, 4)
+[2026-07-12 00:27:33] ERROR - 聚类分析失败: Input X contains NaN.
+KMeans does not accept missing values encoded as NaN natively. For supervised learning, you might want to consider sklearn.ensemble.HistGradientBoostingClassifier and Regressor which accept missing values encoded as NaNs natively. Alternatively, it is possible to preprocess the data, for instance by using an imputer transformer in a pipeline or drop samples with missing values. See https://scikit-learn.org/stable/modules/impute.html You can find a list of all estimators that handle NaN values at the following page: https://scikit-learn.org/stable/modules/impute.html#estimators-that-handle-nan-values
+Traceback (most recent call last):
+  File "F:\Working\作业\711\keshe\src\mining\clustering.py", line 598, in run_clustering
+    eval_results = evaluate_k_values_with_constraint(X_scaled, k_range, min_cluster_size)
+  File "F:\Working\作业\711\keshe\src\mining\clustering.py", line 87, in evaluate_k_values_with_constraint
+    labels = kmeans.fit_predict(X_scaled)
+  File "F:\ana\lib\site-packages\sklearn\cluster\_kmeans.py", line 1064, in fit_predict
+    return self.fit(X, sample_weight=sample_weight).labels_
+  File "F:\ana\lib\site-packages\sklearn\base.py", line 1365, in wrapper
+    return fit_method(estimator, *args, **kwargs)
+  File "F:\ana\lib\site-packages\sklearn\cluster\_kmeans.py", line 1454, in fit
+    X = validate_data(
+  File "F:\ana\lib\site-packages\sklearn\utils\validation.py", line 2954, in validate_data
+    out = check_array(X, input_name="X", **check_params)
+  File "F:\ana\lib\site-packages\sklearn\utils\validation.py", line 1105, in check_array
+    _assert_all_finite(
+  File "F:\ana\lib\site-packages\sklearn\utils\validation.py", line 120, in _assert_all_finite
+    _assert_all_finite_element_wise(
+  File "F:\ana\lib\site-packages\sklearn\utils\validation.py", line 169, in _assert_all_finite_element_wise
+    raise ValueError(msg_err)
+ValueError: Input X contains NaN.
+KMeans does not accept missing values encoded as NaN natively. For supervised learning, you might want to consider sklearn.ensemble.HistGradientBoostingClassifier and Regressor which accept missing values encoded as NaNs natively. Alternatively, it is possible to preprocess the data, for instance by using an imputer transformer in a pipeline or drop samples with missing values. See https://scikit-learn.org/stable/modules/impute.html You can find a list of all estimators that handle NaN values at the following page: https://scikit-learn.org/stable/modules/impute.html#estimators-that-handle-nan-values
+[2026-07-12 00:27:33] INFO - 
+[Step 5/8] 分类分析...
+[2026-07-12 00:27:33] INFO - 评估分类可行性...
+[2026-07-12 00:27:33] INFO - 分类可行性评估完成:
+                  目标变量                                          描述 可行性                   原因   正例数   负例数    正例占比    不平衡度                                            泄露特征  可用特征数
+0     is_high_discount                             高折扣商品（折扣率高于中位数）  可行                       4323  4568  0.4862  0.9464  source_discount_rate, calculated_discount_rate     13
+1        is_high_price                             高价格商品（市场价高于中位数）  可行                       4351  4540  0.4894  0.9584                   market_price, promotion_price     13
+2    has_quality_issue                 存在质量问题（data_quality_flag非空）  可行                       7502  1389  0.8438  0.1852                                                     15
+3  discount_consistent  折扣一致（discount_consistency_flag为consistent）  困难  类别极度不平衡（正例占比=97.1%）  8634   257  0.9711  0.0298                                                     15
+[2026-07-12 00:27:33] INFO - 选择目标变量: is_high_discount (高折扣商品（折扣率高于中位数）)
+[2026-07-12 00:27:33] WARNING - 目标变量 'is_high_discount' 存在泄露风险特征: ['source_discount_rate', 'calculated_discount_rate', 'price_reduction_rate', 'discount_amount']
+[2026-07-12 00:27:33] INFO - 从特征集中排除泄露特征: ['source_discount_rate', 'calculated_discount_rate', 'price_reduction_rate', 'discount_amount']
+[2026-07-12 00:27:33] WARNING - 删除 7649 行含缺失值的数据
+[2026-07-12 00:27:33] INFO - 数据切分完成: 训练集 993 行, 测试集 249 行
+[2026-07-12 00:27:33] INFO - 特征: 3 数值 + 8 类别 = 11 列
+[2026-07-12 00:27:33] INFO - 训练模型: LogisticRegression...
+[2026-07-12 00:27:33] INFO -   LogisticRegression: accuracy=0.7510, f1=0.7754, roc_auc=0.8445735910258143
+[2026-07-12 00:27:33] INFO - 训练模型: DecisionTree...
+[2026-07-12 00:27:33] INFO -   DecisionTree: accuracy=0.8474, f1=0.8841, roc_auc=0.9116096769833761
+[2026-07-12 00:27:33] INFO - 训练模型: RandomForest...
+[2026-07-12 00:27:34] INFO -   RandomForest: accuracy=0.8394, f1=0.8693, roc_auc=0.9081294769563455
+[2026-07-12 00:27:34] INFO - 最佳模型: DecisionTree (F1=0.8841)
+[2026-07-12 00:27:34] INFO - 最佳模型已保存: F:\Working\作业\711\keshe\reports\figures\mining\best_classifier_DecisionTree.joblib
+[2026-07-12 00:27:34] INFO - 混淆矩阵已保存: F:\Working\作业\711\keshe\reports\figures\mining\confusion_matrix.png
+[2026-07-12 00:27:34] INFO - ROC 曲线已保存: F:\Working\作业\711\keshe\reports\figures\mining\roc_curve.png
+[2026-07-12 00:27:34] INFO - 特征名数量 (11) 与模型特征数 (705) 不匹配，使用 OneHotEncoder 展开后的特征名
+[2026-07-12 00:27:34] INFO - 特征重要性图已保存: F:\Working\作业\711\keshe\reports\figures\mining\feature_importance.png
+[2026-07-12 00:27:34] INFO - 模型对比图已保存: F:\Working\作业\711\keshe\reports\figures\mining\model_comparison.png
+[2026-07-12 00:27:34] INFO - 分类分析完成: 最佳模型=DecisionTree
+[2026-07-12 00:27:34] INFO - 
+[Step 6/8] 关联规则分析...
+[2026-07-12 00:27:34] INFO - 准备事务数据，类别列: ['category_name', 'price_level_name', 'discount_type', 'stock_status', 'discount_consistency_flag']
+[2026-07-12 00:27:35] INFO - 事务编码完成: 8891 个事务, 38 个商品, 平均每事务 5.00 项
+[2026-07-12 00:27:35] INFO - 挖掘频繁项集 (min_support=0.02)...
+[2026-07-12 00:27:35] INFO - 发现 277 个频繁项集 (最大长度=5)
+[2026-07-12 00:27:35] INFO - 最高支持度: 0.9711
+[2026-07-12 00:27:35] INFO - 生成关联规则 (min_confidence=0.5, min_lift=1.0)...
+[2026-07-12 00:27:35] INFO - 生成 601 条规则 (min_lift=1.0)
+[2026-07-12 00:27:35] INFO - 长度过滤: 601 -> 477 (max_len=4)
+[2026-07-12 00:27:35] INFO - Lift 过滤: 477 -> 477
+[2026-07-12 00:27:35] INFO - 筛选后剩余 477 条规则 (0 条平凡规则)
+[2026-07-12 00:27:35] INFO - 关联规则图已保存: F:\Working\作业\711\keshe\reports\figures\mining\association_rules.png
+[2026-07-12 00:27:35] INFO - 关联规则分析完成: 601 条规则, 筛选后 477 条
+[2026-07-12 00:27:35] INFO - 关联规则分析完成: 477 条规则
+[2026-07-12 00:27:35] INFO - 
+[Step 7/8] 数据泄露检查...
+[2026-07-12 00:27:35] INFO - ==================================================
+[2026-07-12 00:27:35] INFO - 开始数据泄露检查
+[2026-07-12 00:27:35] INFO - ==================================================
+[2026-07-12 00:27:35] INFO - 未检测到直接泄露
+[2026-07-12 00:27:35] INFO - 预处理泄露检查（概念性）：
+[2026-07-12 00:27:35] INFO -   - 确保 StandardScaler 在训练集上拟合，再转换测试集
+[2026-07-12 00:27:35] INFO -   - 确保缺失值填充使用训练集的统计量
+[2026-07-12 00:27:35] INFO -   - 确保特征选择不基于全数据集信息
+[2026-07-12 00:27:35] INFO -   - 推荐使用 Pipeline 和 ColumnTransformer 自动管理
+[2026-07-12 00:27:35] INFO - 切分检查通过：训练集和测试集无重叠
+[2026-07-12 00:27:35] INFO - 泄露检查完成: 0 个问题, 整体风险: 低
+[2026-07-12 00:27:35] INFO - 泄露检查报告已保存: F:\Working\作业\711\keshe\reports\data_quality\leakage_check_report.xlsx
+[2026-07-12 00:27:35] INFO - 
+[Step 8/8] 保存模型与生成报告...
+[2026-07-12 00:27:35] INFO - 模型元数据已保存: F:\Working\作业\711\keshe\data\mining\models\model_metadata.json
+[2026-07-12 00:27:35] INFO - 挖掘汇总报告已保存: F:\Working\作业\711\keshe\reports\mining\数据挖掘结果总结.md
+[2026-07-12 00:27:35] INFO - 
+============================================================
+[2026-07-12 00:27:35] INFO -   第四阶段挖掘分析完成！
+[2026-07-12 00:27:35] INFO -   耗时: 2.96 秒
+[2026-07-12 00:27:35] INFO -   数据: 8891 行 x 23 列
+[2026-07-12 00:27:35] INFO -   聚类: ✗ (K=N/A)
+[2026-07-12 00:27:35] INFO -   分类: ✓
+[2026-07-12 00:27:35] INFO -   关联规则: ✓ (477 条)
+[2026-07-12 00:27:35] WARNING -   错误: 1 个
+[2026-07-12 00:27:35] WARNING -     - Input X contains NaN.
+KMeans does not accept missing values encoded as NaN natively. For supervised learning, you might want to consider sklearn.ensemble.HistGradientBoostingClassifier and Regressor which accept missing values encoded as NaNs natively. Alternatively, it is possible to preprocess the data, for instance by using an imputer transformer in a pipeline or drop samples with missing values. See https://scikit-learn.org/stable/modules/impute.html You can find a list of all estimators that handle NaN values at the following page: https://scikit-learn.org/stable/modules/impute.html#estimators-that-handle-nan-values
+[2026-07-12 00:27:35] INFO - ============================================================
+[2026-07-12 00:28:10] INFO - ============================================================
+[2026-07-12 00:28:10] INFO -   第四阶段：数据挖掘分析
+[2026-07-12 00:28:10] INFO - ============================================================
+[2026-07-12 00:28:10] INFO - 
+[Step 1/8] 加载宽表数据...
+[2026-07-12 00:28:10] INFO - 已加载宽表: 8891 行, 22 列 来自: F:\Working\作业\711\keshe\data\warehouse\marts\product_analysis_wide_table.csv
+[2026-07-12 00:28:10] INFO - 
+[Step 2/8] 检查建模数据质量...
+[2026-07-12 00:28:10] INFO - 开始检查建模数据...
+[2026-07-12 00:28:10] INFO - 行数: 8891, 列数: 22
+[2026-07-12 00:28:10] INFO - 数值列: 10, 类别列: 12
+[2026-07-12 00:28:10] INFO - 内存占用: 8.87 MB
+[2026-07-12 00:28:10] INFO - 
+[Step 3/8] 特征工程...
+[2026-07-12 00:28:10] INFO - 准备特征 (Option A)...
+[2026-07-12 00:28:10] INFO - 缺失值数量（处理前）: 1008
+[2026-07-12 00:28:10] INFO -   列 'market_price' 缺失值以中位数 658.0000 填充
+[2026-07-12 00:28:10] INFO -   列 'promotion_price' 缺失值以中位数 248.0000 填充
+[2026-07-12 00:28:10] INFO -   列 'source_discount_rate' 缺失值以中位数 0.3896 填充
+[2026-07-12 00:28:10] INFO -   列 'calculated_discount_rate' 缺失值以中位数 0.3886 填充
+[2026-07-12 00:28:10] INFO -   列 'discount_amount' 缺失值以中位数 389.0000 填充
+[2026-07-12 00:28:10] INFO -   列 'price_reduction_rate' 缺失值以中位数 0.6114 填充
+[2026-07-12 00:28:10] INFO - 最终特征矩阵: 8891 行 x 7 列
+[2026-07-12 00:28:10] INFO - 特征列: ['market_price', 'promotion_price', 'source_discount_rate', 'calculated_discount_rate', 'discount_amount', 'price_reduction_rate', 'quality_issue_count']
+[2026-07-12 00:28:10] INFO - 准备特征 (Option B)...
+[2026-07-12 00:28:10] INFO - 缺失值数量（处理前）: 8656
+[2026-07-12 00:28:10] INFO -   列 'market_price' 缺失值以中位数 658.0000 填充
+[2026-07-12 00:28:10] INFO -   列 'promotion_price' 缺失值以中位数 248.0000 填充
+[2026-07-12 00:28:10] INFO -   列 'source_discount_rate' 缺失值以中位数 0.3896 填充
+[2026-07-12 00:28:10] INFO -   列 'calculated_discount_rate' 缺失值以中位数 0.3886 填充
+[2026-07-12 00:28:10] INFO -   列 'discount_amount' 缺失值以中位数 389.0000 填充
+[2026-07-12 00:28:10] INFO -   列 'price_reduction_rate' 缺失值以中位数 0.6114 填充
+[2026-07-12 00:28:10] INFO -   列 'stock_quantity' 缺失值以中位数 5000.0000 填充
+[2026-07-12 00:28:10] INFO - 最终特征矩阵: 8891 行 x 8 列
+[2026-07-12 00:28:10] INFO - 特征列: ['market_price', 'promotion_price', 'source_discount_rate', 'calculated_discount_rate', 'discount_amount', 'price_reduction_rate', 'stock_quantity', 'quality_issue_count']
+[2026-07-12 00:28:10] INFO - 建模数据报告已保存: F:\Working\作业\711\keshe\reports\data_quality\modeling_data_report.xlsx
+[2026-07-12 00:28:10] INFO - 特征工程完成 (Option A): 7 个特征
+[2026-07-12 00:28:10] INFO - 特征工程完成 (Option B): 8 个特征
+[2026-07-12 00:28:10] INFO - 
+[Step 4/8] 聚类分析...
+[2026-07-12 00:28:10] INFO - 聚类特征: ['promotion_price', 'source_discount_rate', 'discount_amount', 'price_reduction_rate']
+[2026-07-12 00:28:10] INFO - 开始聚类分析，特征列: ['promotion_price', 'source_discount_rate', 'discount_amount', 'price_reduction_rate']
+[2026-07-12 00:28:10] WARNING - 特征矩阵包含 637 个 NaN 值，使用中位数填充
+[2026-07-12 00:28:10] INFO - NaN 值填充完成
+[2026-07-12 00:28:10] ERROR - 聚类分析失败: name 'idx' is not defined
+Traceback (most recent call last):
+  File "F:\Working\作业\711\keshe\src\mining\clustering.py", line 593, in run_clustering
+    X, transformed_cols = apply_log_transform(X, available_cols, skew_cols)
+  File "F:\Working\作业\711\keshe\src\mining\clustering.py", line 137, in apply_log_transform
+    logger.info(f"  列 {skew_cols[idx]} 含负值(最小值={col_min:.2f})，已平移后 log1p")
+NameError: name 'idx' is not defined. Did you mean: 'id'?
+[2026-07-12 00:28:10] INFO - 
+[Step 5/8] 分类分析...
+[2026-07-12 00:28:10] INFO - 评估分类可行性...
+[2026-07-12 00:28:10] INFO - 分类可行性评估完成:
+                  目标变量                                          描述 可行性                   原因   正例数   负例数    正例占比    不平衡度                                            泄露特征  可用特征数
+0     is_high_discount                             高折扣商品（折扣率高于中位数）  可行                       4323  4568  0.4862  0.9464  source_discount_rate, calculated_discount_rate     13
+1        is_high_price                             高价格商品（市场价高于中位数）  可行                       4351  4540  0.4894  0.9584                   market_price, promotion_price     13
+2    has_quality_issue                 存在质量问题（data_quality_flag非空）  可行                       7502  1389  0.8438  0.1852                                                     15
+3  discount_consistent  折扣一致（discount_consistency_flag为consistent）  困难  类别极度不平衡（正例占比=97.1%）  8634   257  0.9711  0.0298                                                     15
+[2026-07-12 00:28:10] INFO - 选择目标变量: is_high_discount (高折扣商品（折扣率高于中位数）)
+[2026-07-12 00:28:10] WARNING - 目标变量 'is_high_discount' 存在泄露风险特征: ['source_discount_rate', 'calculated_discount_rate', 'price_reduction_rate', 'discount_amount']
+[2026-07-12 00:28:10] INFO - 从特征集中排除泄露特征: ['source_discount_rate', 'calculated_discount_rate', 'price_reduction_rate', 'discount_amount']
+[2026-07-12 00:28:10] WARNING - 删除 7649 行含缺失值的数据
+[2026-07-12 00:28:10] INFO - 数据切分完成: 训练集 993 行, 测试集 249 行
+[2026-07-12 00:28:10] INFO - 特征: 3 数值 + 8 类别 = 11 列
+[2026-07-12 00:28:10] INFO - 训练模型: LogisticRegression...
+[2026-07-12 00:28:10] INFO -   LogisticRegression: accuracy=0.7510, f1=0.7754, roc_auc=0.8445735910258143
+[2026-07-12 00:28:10] INFO - 训练模型: DecisionTree...
+[2026-07-12 00:28:10] INFO -   DecisionTree: accuracy=0.8474, f1=0.8841, roc_auc=0.9116096769833761
+[2026-07-12 00:28:10] INFO - 训练模型: RandomForest...
+[2026-07-12 00:28:11] INFO -   RandomForest: accuracy=0.8394, f1=0.8693, roc_auc=0.9081294769563455
+[2026-07-12 00:28:11] INFO - 最佳模型: DecisionTree (F1=0.8841)
+[2026-07-12 00:28:11] INFO - 最佳模型已保存: F:\Working\作业\711\keshe\reports\figures\mining\best_classifier_DecisionTree.joblib
+[2026-07-12 00:28:11] INFO - 混淆矩阵已保存: F:\Working\作业\711\keshe\reports\figures\mining\confusion_matrix.png
+[2026-07-12 00:28:11] INFO - ROC 曲线已保存: F:\Working\作业\711\keshe\reports\figures\mining\roc_curve.png
+[2026-07-12 00:28:11] INFO - 特征名数量 (11) 与模型特征数 (705) 不匹配，使用 OneHotEncoder 展开后的特征名
+[2026-07-12 00:28:11] INFO - 特征重要性图已保存: F:\Working\作业\711\keshe\reports\figures\mining\feature_importance.png
+[2026-07-12 00:28:11] INFO - 模型对比图已保存: F:\Working\作业\711\keshe\reports\figures\mining\model_comparison.png
+[2026-07-12 00:28:11] INFO - 分类分析完成: 最佳模型=DecisionTree
+[2026-07-12 00:28:11] INFO - 
+[Step 6/8] 关联规则分析...
+[2026-07-12 00:28:11] INFO - 准备事务数据，类别列: ['category_name', 'price_level_name', 'discount_type', 'stock_status', 'discount_consistency_flag']
+[2026-07-12 00:28:12] INFO - 事务编码完成: 8891 个事务, 38 个商品, 平均每事务 5.00 项
+[2026-07-12 00:28:12] INFO - 挖掘频繁项集 (min_support=0.02)...
+[2026-07-12 00:28:12] INFO - 发现 277 个频繁项集 (最大长度=5)
+[2026-07-12 00:28:12] INFO - 最高支持度: 0.9711
+[2026-07-12 00:28:12] INFO - 生成关联规则 (min_confidence=0.5, min_lift=1.0)...
+[2026-07-12 00:28:12] INFO - 生成 601 条规则 (min_lift=1.0)
+[2026-07-12 00:28:12] INFO - 长度过滤: 601 -> 477 (max_len=4)
+[2026-07-12 00:28:12] INFO - Lift 过滤: 477 -> 477
+[2026-07-12 00:28:12] INFO - 筛选后剩余 477 条规则 (0 条平凡规则)
+[2026-07-12 00:28:12] INFO - 关联规则图已保存: F:\Working\作业\711\keshe\reports\figures\mining\association_rules.png
+[2026-07-12 00:28:12] INFO - 关联规则分析完成: 601 条规则, 筛选后 477 条
+[2026-07-12 00:28:12] INFO - 关联规则分析完成: 477 条规则
+[2026-07-12 00:28:12] INFO - 
+[Step 7/8] 数据泄露检查...
+[2026-07-12 00:28:12] INFO - ==================================================
+[2026-07-12 00:28:12] INFO - 开始数据泄露检查
+[2026-07-12 00:28:12] INFO - ==================================================
+[2026-07-12 00:28:12] INFO - 未检测到直接泄露
+[2026-07-12 00:28:12] INFO - 预处理泄露检查（概念性）：
+[2026-07-12 00:28:12] INFO -   - 确保 StandardScaler 在训练集上拟合，再转换测试集
+[2026-07-12 00:28:12] INFO -   - 确保缺失值填充使用训练集的统计量
+[2026-07-12 00:28:12] INFO -   - 确保特征选择不基于全数据集信息
+[2026-07-12 00:28:12] INFO -   - 推荐使用 Pipeline 和 ColumnTransformer 自动管理
+[2026-07-12 00:28:12] INFO - 切分检查通过：训练集和测试集无重叠
+[2026-07-12 00:28:12] INFO - 泄露检查完成: 0 个问题, 整体风险: 低
+[2026-07-12 00:28:12] INFO - 泄露检查报告已保存: F:\Working\作业\711\keshe\reports\data_quality\leakage_check_report.xlsx
+[2026-07-12 00:28:12] INFO - 
+[Step 8/8] 保存模型与生成报告...
+[2026-07-12 00:28:12] INFO - 模型元数据已保存: F:\Working\作业\711\keshe\data\mining\models\model_metadata.json
+[2026-07-12 00:28:12] INFO - 挖掘汇总报告已保存: F:\Working\作业\711\keshe\reports\mining\数据挖掘结果总结.md
+[2026-07-12 00:28:12] INFO - 
+============================================================
+[2026-07-12 00:28:12] INFO -   第四阶段挖掘分析完成！
+[2026-07-12 00:28:12] INFO -   耗时: 2.77 秒
+[2026-07-12 00:28:12] INFO -   数据: 8891 行 x 23 列
+[2026-07-12 00:28:12] INFO -   聚类: ✗ (K=N/A)
+[2026-07-12 00:28:12] INFO -   分类: ✓
+[2026-07-12 00:28:12] INFO -   关联规则: ✓ (477 条)
+[2026-07-12 00:28:12] WARNING -   错误: 1 个
+[2026-07-12 00:28:12] WARNING -     - name 'idx' is not defined
+[2026-07-12 00:28:12] INFO - ============================================================
+[2026-07-12 00:28:36] INFO - ============================================================
+[2026-07-12 00:28:36] INFO -   第四阶段：数据挖掘分析
+[2026-07-12 00:28:36] INFO - ============================================================
+[2026-07-12 00:28:36] INFO - 
+[Step 1/8] 加载宽表数据...
+[2026-07-12 00:28:36] INFO - 已加载宽表: 8891 行, 22 列 来自: F:\Working\作业\711\keshe\data\warehouse\marts\product_analysis_wide_table.csv
+[2026-07-12 00:28:36] INFO - 
+[Step 2/8] 检查建模数据质量...
+[2026-07-12 00:28:36] INFO - 开始检查建模数据...
+[2026-07-12 00:28:36] INFO - 行数: 8891, 列数: 22
+[2026-07-12 00:28:36] INFO - 数值列: 10, 类别列: 12
+[2026-07-12 00:28:36] INFO - 内存占用: 8.87 MB
+[2026-07-12 00:28:36] INFO - 
+[Step 3/8] 特征工程...
+[2026-07-12 00:28:36] INFO - 准备特征 (Option A)...
+[2026-07-12 00:28:36] INFO - 缺失值数量（处理前）: 1008
+[2026-07-12 00:28:36] INFO -   列 'market_price' 缺失值以中位数 658.0000 填充
+[2026-07-12 00:28:36] INFO -   列 'promotion_price' 缺失值以中位数 248.0000 填充
+[2026-07-12 00:28:36] INFO -   列 'source_discount_rate' 缺失值以中位数 0.3896 填充
+[2026-07-12 00:28:36] INFO -   列 'calculated_discount_rate' 缺失值以中位数 0.3886 填充
+[2026-07-12 00:28:36] INFO -   列 'discount_amount' 缺失值以中位数 389.0000 填充
+[2026-07-12 00:28:36] INFO -   列 'price_reduction_rate' 缺失值以中位数 0.6114 填充
+[2026-07-12 00:28:36] INFO - 最终特征矩阵: 8891 行 x 7 列
+[2026-07-12 00:28:36] INFO - 特征列: ['market_price', 'promotion_price', 'source_discount_rate', 'calculated_discount_rate', 'discount_amount', 'price_reduction_rate', 'quality_issue_count']
+[2026-07-12 00:28:36] INFO - 准备特征 (Option B)...
+[2026-07-12 00:28:36] INFO - 缺失值数量（处理前）: 8656
+[2026-07-12 00:28:36] INFO -   列 'market_price' 缺失值以中位数 658.0000 填充
+[2026-07-12 00:28:36] INFO -   列 'promotion_price' 缺失值以中位数 248.0000 填充
+[2026-07-12 00:28:36] INFO -   列 'source_discount_rate' 缺失值以中位数 0.3896 填充
+[2026-07-12 00:28:36] INFO -   列 'calculated_discount_rate' 缺失值以中位数 0.3886 填充
+[2026-07-12 00:28:36] INFO -   列 'discount_amount' 缺失值以中位数 389.0000 填充
+[2026-07-12 00:28:36] INFO -   列 'price_reduction_rate' 缺失值以中位数 0.6114 填充
+[2026-07-12 00:28:36] INFO -   列 'stock_quantity' 缺失值以中位数 5000.0000 填充
+[2026-07-12 00:28:36] INFO - 最终特征矩阵: 8891 行 x 8 列
+[2026-07-12 00:28:36] INFO - 特征列: ['market_price', 'promotion_price', 'source_discount_rate', 'calculated_discount_rate', 'discount_amount', 'price_reduction_rate', 'stock_quantity', 'quality_issue_count']
+[2026-07-12 00:28:37] INFO - 建模数据报告已保存: F:\Working\作业\711\keshe\reports\data_quality\modeling_data_report.xlsx
+[2026-07-12 00:28:37] INFO - 特征工程完成 (Option A): 7 个特征
+[2026-07-12 00:28:37] INFO - 特征工程完成 (Option B): 8 个特征
+[2026-07-12 00:28:37] INFO - 
+[Step 4/8] 聚类分析...
+[2026-07-12 00:28:37] INFO - 聚类特征: ['promotion_price', 'source_discount_rate', 'discount_amount', 'price_reduction_rate']
+[2026-07-12 00:28:37] INFO - 开始聚类分析，特征列: ['promotion_price', 'source_discount_rate', 'discount_amount', 'price_reduction_rate']
+[2026-07-12 00:28:37] WARNING - 特征矩阵包含 637 个 NaN 值，使用中位数填充
+[2026-07-12 00:28:37] INFO - NaN 值填充完成
+[2026-07-12 00:28:37] INFO -   列 discount_amount 含负值(最小值=-347.00)，已平移后 log1p
+[2026-07-12 00:28:37] INFO - 对以下列应用 log1p 变换: ['promotion_price', 'discount_amount']
+[2026-07-12 00:28:37] INFO - 已应用 log1p 变换到: ['promotion_price', 'discount_amount']
+[2026-07-12 00:28:37] INFO - 特征矩阵标准化完成: (8891, 4)
+[2026-07-12 00:28:39] INFO -   K=2: inertia=24465.88, silhouette=0.3150, CH=4032.25, min_cluster_violated=False
+[2026-07-12 00:28:40] INFO -   K=3: inertia=16446.87, silhouette=0.3571, CH=5165.53, min_cluster_violated=False
+[2026-07-12 00:28:41] INFO -   K=4: inertia=12013.10, silhouette=0.3674, CH=5807.56, min_cluster_violated=False
+[2026-07-12 00:28:42] INFO -   K=5: inertia=10110.37, silhouette=0.3414, CH=5592.83, min_cluster_violated=False
+[2026-07-12 00:28:43] INFO -   K=6: inertia=8543.53, silhouette=0.3535, CH=5620.10, min_cluster_violated=False
+[2026-07-12 00:28:44] INFO -   K=7: inertia=7602.81, silhouette=0.3395, CH=5445.61, min_cluster_violated=False
+[2026-07-12 00:28:45] INFO -   K=8: inertia=6735.41, silhouette=0.3432, CH=5431.53, min_cluster_violated=False
+[2026-07-12 00:28:46] INFO -   K=9: inertia=6185.55, silhouette=0.3280, CH=5273.38, min_cluster_violated=False
+[2026-07-12 00:28:47] INFO -   K=10: inertia=5676.60, silhouette=0.3349, CH=5195.46, min_cluster_violated=False
+[2026-07-12 00:28:47] INFO - 自动选择最优 K=4 (silhouette=0.3674)
+[2026-07-12 00:28:47] INFO - 肘部法则图已保存: F:\Working\作业\711\keshe\reports\figures\mining\cluster_elbow.png
+[2026-07-12 00:28:47] INFO - KMeans 训练完成: K=4
+[2026-07-12 00:28:47] INFO -   簇 0: 3606 个样本 (40.6%)
+[2026-07-12 00:28:47] INFO -   簇 1: 825 个样本 (9.3%)
+[2026-07-12 00:28:47] INFO -   簇 2: 2984 个样本 (33.6%)
+[2026-07-12 00:28:47] INFO -   簇 3: 1476 个样本 (16.6%)
+[2026-07-12 00:28:49] INFO - 轮廓分析图已保存: F:\Working\作业\711\keshe\reports\figures\mining\cluster_silhouette.png
+[2026-07-12 00:28:49] INFO - PCA 可视化已保存: F:\Working\作业\711\keshe\reports\figures\mining\cluster_pca.png
+[2026-07-12 00:28:50] INFO - 簇大小分布图已保存: F:\Working\作业\711\keshe\reports\figures\mining\cluster_size.png
+[2026-07-12 00:28:50] INFO - 簇特征剖面图已保存: F:\Working\作业\711\keshe\reports\figures\mining\cluster_profile.png
+[2026-07-12 00:28:50] INFO - 聚类解读表已生成: 4 个簇
+[2026-07-12 00:28:50] INFO - 聚类摘要已保存: F:\Working\作业\711\keshe\reports\figures\mining\cluster_summary.csv
+[2026-07-12 00:28:50] INFO - 模型已保存: F:\Working\作业\711\keshe\reports\figures\mining\kmeans_model.joblib, F:\Working\作业\711\keshe\reports\figures\mining\kmeans_scaler.joblib, F:\Working\作业\711\keshe\reports\figures\mining\kmeans_pca.joblib
+[2026-07-12 00:28:50] INFO - 聚类分析完成: K=4, silhouette=0.3673745193414387, 簇规模={'cluster_0': 3606, 'cluster_1': 825, 'cluster_2': 2984, 'cluster_3': 1476}
+[2026-07-12 00:28:50] INFO - 
+[Step 5/8] 分类分析...
+[2026-07-12 00:28:50] INFO - 评估分类可行性...
+[2026-07-12 00:28:50] INFO - 分类可行性评估完成:
+                  目标变量                                          描述 可行性                   原因   正例数   负例数    正例占比    不平衡度                                            泄露特征  可用特征数
+0     is_high_discount                             高折扣商品（折扣率高于中位数）  可行                       4323  4568  0.4862  0.9464  source_discount_rate, calculated_discount_rate     13
+1        is_high_price                             高价格商品（市场价高于中位数）  可行                       4351  4540  0.4894  0.9584                   market_price, promotion_price     13
+2    has_quality_issue                 存在质量问题（data_quality_flag非空）  可行                       7502  1389  0.8438  0.1852                                                     15
+3  discount_consistent  折扣一致（discount_consistency_flag为consistent）  困难  类别极度不平衡（正例占比=97.1%）  8634   257  0.9711  0.0298                                                     15
+[2026-07-12 00:28:50] INFO - 选择目标变量: is_high_discount (高折扣商品（折扣率高于中位数）)
+[2026-07-12 00:28:50] WARNING - 目标变量 'is_high_discount' 存在泄露风险特征: ['source_discount_rate', 'calculated_discount_rate', 'price_reduction_rate', 'discount_amount']
+[2026-07-12 00:28:50] INFO - 从特征集中排除泄露特征: ['source_discount_rate', 'calculated_discount_rate', 'price_reduction_rate', 'discount_amount']
+[2026-07-12 00:28:50] WARNING - 删除 7649 行含缺失值的数据
+[2026-07-12 00:28:50] INFO - 数据切分完成: 训练集 993 行, 测试集 249 行
+[2026-07-12 00:28:50] INFO - 特征: 3 数值 + 8 类别 = 11 列
+[2026-07-12 00:28:50] INFO - 训练模型: LogisticRegression...
+[2026-07-12 00:28:50] INFO -   LogisticRegression: accuracy=0.7510, f1=0.7754, roc_auc=0.8445735910258143
+[2026-07-12 00:28:50] INFO - 训练模型: DecisionTree...
+[2026-07-12 00:28:50] INFO -   DecisionTree: accuracy=0.8474, f1=0.8841, roc_auc=0.9116096769833761
+[2026-07-12 00:28:50] INFO - 训练模型: RandomForest...
+[2026-07-12 00:28:50] INFO -   RandomForest: accuracy=0.8394, f1=0.8693, roc_auc=0.9081294769563455
+[2026-07-12 00:28:50] INFO - 最佳模型: DecisionTree (F1=0.8841)
+[2026-07-12 00:28:50] INFO - 最佳模型已保存: F:\Working\作业\711\keshe\reports\figures\mining\best_classifier_DecisionTree.joblib
+[2026-07-12 00:28:50] INFO - 混淆矩阵已保存: F:\Working\作业\711\keshe\reports\figures\mining\confusion_matrix.png
+[2026-07-12 00:28:50] INFO - ROC 曲线已保存: F:\Working\作业\711\keshe\reports\figures\mining\roc_curve.png
+[2026-07-12 00:28:50] INFO - 特征名数量 (11) 与模型特征数 (705) 不匹配，使用 OneHotEncoder 展开后的特征名
+[2026-07-12 00:28:51] INFO - 特征重要性图已保存: F:\Working\作业\711\keshe\reports\figures\mining\feature_importance.png
+[2026-07-12 00:28:51] INFO - 模型对比图已保存: F:\Working\作业\711\keshe\reports\figures\mining\model_comparison.png
+[2026-07-12 00:28:51] INFO - 分类分析完成: 最佳模型=DecisionTree
+[2026-07-12 00:28:51] INFO - 
+[Step 6/8] 关联规则分析...
+[2026-07-12 00:28:51] INFO - 准备事务数据，类别列: ['category_name', 'price_level_name', 'discount_type', 'stock_status', 'discount_consistency_flag']
+[2026-07-12 00:28:51] INFO - 事务编码完成: 8891 个事务, 38 个商品, 平均每事务 5.00 项
+[2026-07-12 00:28:51] INFO - 挖掘频繁项集 (min_support=0.02)...
+[2026-07-12 00:28:51] INFO - 发现 277 个频繁项集 (最大长度=5)
+[2026-07-12 00:28:51] INFO - 最高支持度: 0.9711
+[2026-07-12 00:28:51] INFO - 生成关联规则 (min_confidence=0.5, min_lift=1.0)...
+[2026-07-12 00:28:51] INFO - 生成 601 条规则 (min_lift=1.0)
+[2026-07-12 00:28:51] INFO - 长度过滤: 601 -> 477 (max_len=4)
+[2026-07-12 00:28:51] INFO - Lift 过滤: 477 -> 477
+[2026-07-12 00:28:51] INFO - 筛选后剩余 477 条规则 (0 条平凡规则)
+[2026-07-12 00:28:52] INFO - 关联规则图已保存: F:\Working\作业\711\keshe\reports\figures\mining\association_rules.png
+[2026-07-12 00:28:52] INFO - 关联规则分析完成: 601 条规则, 筛选后 477 条
+[2026-07-12 00:28:52] INFO - 关联规则分析完成: 477 条规则
+[2026-07-12 00:28:52] INFO - 
+[Step 7/8] 数据泄露检查...
+[2026-07-12 00:28:52] INFO - ==================================================
+[2026-07-12 00:28:52] INFO - 开始数据泄露检查
+[2026-07-12 00:28:52] INFO - ==================================================
+[2026-07-12 00:28:52] INFO - 未检测到直接泄露
+[2026-07-12 00:28:52] INFO - 预处理泄露检查（概念性）：
+[2026-07-12 00:28:52] INFO -   - 确保 StandardScaler 在训练集上拟合，再转换测试集
+[2026-07-12 00:28:52] INFO -   - 确保缺失值填充使用训练集的统计量
+[2026-07-12 00:28:52] INFO -   - 确保特征选择不基于全数据集信息
+[2026-07-12 00:28:52] INFO -   - 推荐使用 Pipeline 和 ColumnTransformer 自动管理
+[2026-07-12 00:28:52] INFO - 切分检查通过：训练集和测试集无重叠
+[2026-07-12 00:28:52] INFO - 泄露检查完成: 0 个问题, 整体风险: 低
+[2026-07-12 00:28:52] INFO - 泄露检查报告已保存: F:\Working\作业\711\keshe\reports\data_quality\leakage_check_report.xlsx
+[2026-07-12 00:28:52] INFO - 
+[Step 8/8] 保存模型与生成报告...
+[2026-07-12 00:28:52] INFO - 模型元数据已保存: F:\Working\作业\711\keshe\data\mining\models\model_metadata.json
+[2026-07-12 00:28:52] INFO - 挖掘汇总报告已保存: F:\Working\作业\711\keshe\reports\mining\数据挖掘结果总结.md
+[2026-07-12 00:28:52] INFO - 
+============================================================
+[2026-07-12 00:28:52] INFO -   第四阶段挖掘分析完成！
+[2026-07-12 00:28:52] INFO -   耗时: 15.78 秒
+[2026-07-12 00:28:52] INFO -   数据: 8891 行 x 23 列
+[2026-07-12 00:28:52] INFO -   聚类: ✓ (K=4)
+[2026-07-12 00:28:52] INFO -   分类: ✓
+[2026-07-12 00:28:52] INFO -   关联规则: ✓ (477 条)
+[2026-07-12 00:28:52] INFO - ============================================================
+[2026-07-12 01:24:08] INFO - ============================================================
+[2026-07-12 01:24:08] INFO -   第四阶段：数据挖掘分析
+[2026-07-12 01:24:08] INFO - ============================================================
+[2026-07-12 01:24:08] INFO - 
+[Step 1/8] 加载宽表数据...
+[2026-07-12 01:24:08] INFO - 已加载宽表: 8891 行, 22 列 来自: F:\Working\作业\711\keshe\data\warehouse\marts\product_analysis_wide_table.csv
+[2026-07-12 01:24:08] INFO - 
+[Step 2/8] 检查建模数据质量...
+[2026-07-12 01:24:08] INFO - 开始检查建模数据...
+[2026-07-12 01:24:08] INFO - 行数: 8891, 列数: 22
+[2026-07-12 01:24:08] INFO - 数值列: 10, 类别列: 12
+[2026-07-12 01:24:08] INFO - 内存占用: 8.87 MB
+[2026-07-12 01:24:08] INFO - 
+[Step 3/8] 特征工程...
+[2026-07-12 01:24:08] INFO - 准备特征 (Option A)...
+[2026-07-12 01:24:08] INFO - 缺失值数量（处理前）: 1008
+[2026-07-12 01:24:08] INFO -   列 'market_price' 缺失值以中位数 658.0000 填充
+[2026-07-12 01:24:08] INFO -   列 'promotion_price' 缺失值以中位数 248.0000 填充
+[2026-07-12 01:24:08] INFO -   列 'source_discount_rate' 缺失值以中位数 0.3896 填充
+[2026-07-12 01:24:08] INFO -   列 'calculated_discount_rate' 缺失值以中位数 0.3886 填充
+[2026-07-12 01:24:08] INFO -   列 'discount_amount' 缺失值以中位数 389.0000 填充
+[2026-07-12 01:24:08] INFO -   列 'price_reduction_rate' 缺失值以中位数 0.6114 填充
+[2026-07-12 01:24:08] INFO - 最终特征矩阵: 8891 行 x 7 列
+[2026-07-12 01:24:08] INFO - 特征列: ['market_price', 'promotion_price', 'source_discount_rate', 'calculated_discount_rate', 'discount_amount', 'price_reduction_rate', 'quality_issue_count']
+[2026-07-12 01:24:08] INFO - 准备特征 (Option B)...
+[2026-07-12 01:24:08] INFO - 缺失值数量（处理前）: 8656
+[2026-07-12 01:24:08] INFO -   列 'market_price' 缺失值以中位数 658.0000 填充
+[2026-07-12 01:24:08] INFO -   列 'promotion_price' 缺失值以中位数 248.0000 填充
+[2026-07-12 01:24:08] INFO -   列 'source_discount_rate' 缺失值以中位数 0.3896 填充
+[2026-07-12 01:24:08] INFO -   列 'calculated_discount_rate' 缺失值以中位数 0.3886 填充
+[2026-07-12 01:24:08] INFO -   列 'discount_amount' 缺失值以中位数 389.0000 填充
+[2026-07-12 01:24:08] INFO -   列 'price_reduction_rate' 缺失值以中位数 0.6114 填充
+[2026-07-12 01:24:08] INFO -   列 'stock_quantity' 缺失值以中位数 5000.0000 填充
+[2026-07-12 01:24:08] INFO - 最终特征矩阵: 8891 行 x 8 列
+[2026-07-12 01:24:08] INFO - 特征列: ['market_price', 'promotion_price', 'source_discount_rate', 'calculated_discount_rate', 'discount_amount', 'price_reduction_rate', 'stock_quantity', 'quality_issue_count']
+[2026-07-12 01:24:08] INFO - 建模数据报告已保存: F:\Working\作业\711\keshe\reports\data_quality\modeling_data_report.xlsx
+[2026-07-12 01:24:08] INFO - 特征工程完成 (Option A): 7 个特征
+[2026-07-12 01:24:08] INFO - 特征工程完成 (Option B): 8 个特征
+[2026-07-12 01:24:08] INFO - 
+[Step 4/8] 聚类分析...
+[2026-07-12 01:24:08] INFO - 聚类特征: ['promotion_price', 'discount_amount', 'price_reduction_rate']
+[2026-07-12 01:24:08] INFO - 开始聚类分析，特征列: ['promotion_price', 'discount_amount', 'price_reduction_rate']
+[2026-07-12 01:24:08] WARNING - 特征矩阵包含 394 个 NaN 值，使用中位数填充
+[2026-07-12 01:24:08] INFO - NaN 值填充完成
+[2026-07-12 01:24:08] INFO -   列 discount_amount 含负值(最小值=-347.00)，已平移后 log1p
+[2026-07-12 01:24:08] INFO - 对以下列应用 log1p 变换: ['promotion_price', 'discount_amount']
+[2026-07-12 01:24:08] INFO - 已应用 log1p 变换到: ['promotion_price', 'discount_amount']
+[2026-07-12 01:24:08] INFO - 特征矩阵标准化完成: (8891, 3)
+[2026-07-12 01:24:09] INFO -   K=2: inertia=17282.86, silhouette=0.3886, CH=4829.58, min_cluster_violated=False
+[2026-07-12 01:24:10] INFO -   K=3: inertia=12165.58, silhouette=0.3358, CH=5299.49, min_cluster_violated=False
+[2026-07-12 01:24:11] INFO -   K=4: inertia=9482.10, silhouette=0.3344, CH=5370.68, min_cluster_violated=False
+[2026-07-12 01:24:12] INFO -   K=5: inertia=7621.33, silhouette=0.3381, CH=5553.28, min_cluster_violated=False
+[2026-07-12 01:24:13] INFO -   K=6: inertia=6437.14, silhouette=0.3532, CH=5586.21, min_cluster_violated=False
+[2026-07-12 01:24:14] INFO -   K=7: inertia=5635.72, silhouette=0.3469, CH=5527.11, min_cluster_violated=False
+[2026-07-12 01:24:16] INFO -   K=8: inertia=5113.81, silhouette=0.3467, CH=5349.99, min_cluster_violated=False
+[2026-07-12 01:24:17] INFO -   K=9: inertia=4680.18, silhouette=0.3330, CH=5217.29, min_cluster_violated=False
+[2026-07-12 01:24:18] INFO -   K=10: inertia=4308.67, silhouette=0.3170, CH=5121.91, min_cluster_violated=False
+[2026-07-12 01:24:18] INFO - 自动选择最优 K=6 (silhouette=0.3532)
+[2026-07-12 01:24:18] INFO - 肘部法则图已保存: F:\Working\作业\711\keshe\reports\figures\mining\cluster_elbow.png
+[2026-07-12 01:24:18] INFO - KMeans 训练完成: K=6
+[2026-07-12 01:24:18] INFO -   簇 0: 2816 个样本 (31.7%)
+[2026-07-12 01:24:18] INFO -   簇 1: 1881 个样本 (21.2%)
+[2026-07-12 01:24:18] INFO -   簇 2: 1274 个样本 (14.3%)
+[2026-07-12 01:24:18] INFO -   簇 3: 536 个样本 (6.0%)
+[2026-07-12 01:24:18] INFO -   簇 4: 1659 个样本 (18.7%)
+[2026-07-12 01:24:18] INFO -   簇 5: 725 个样本 (8.2%)
+[2026-07-12 01:24:20] INFO - 轮廓分析图已保存: F:\Working\作业\711\keshe\reports\figures\mining\cluster_silhouette.png
+[2026-07-12 01:24:20] INFO - PCA 可视化已保存: F:\Working\作业\711\keshe\reports\figures\mining\cluster_pca.png
+[2026-07-12 01:24:20] INFO - 簇大小分布图已保存: F:\Working\作业\711\keshe\reports\figures\mining\cluster_size.png
+[2026-07-12 01:24:20] INFO - 簇特征剖面图已保存: F:\Working\作业\711\keshe\reports\figures\mining\cluster_profile.png
+[2026-07-12 01:24:20] INFO - 聚类解读表已生成: 6 个簇
+[2026-07-12 01:24:20] INFO - 聚类摘要已保存: F:\Working\作业\711\keshe\reports\figures\mining\cluster_summary.csv
+[2026-07-12 01:24:20] INFO - 模型已保存: F:\Working\作业\711\keshe\reports\figures\mining\kmeans_model.joblib, F:\Working\作业\711\keshe\reports\figures\mining\kmeans_scaler.joblib, F:\Working\作业\711\keshe\reports\figures\mining\kmeans_pca.joblib
+[2026-07-12 01:24:20] INFO - 聚类分析完成: K=6, silhouette=0.3531961526819861, 簇规模={'cluster_0': 2816, 'cluster_1': 1881, 'cluster_2': 1274, 'cluster_3': 536, 'cluster_4': 1659, 'cluster_5': 725}
+[2026-07-12 01:24:20] INFO - 
+[Step 5/8] 分类分析...
+[2026-07-12 01:24:20] INFO - 评估分类可行性...
+[2026-07-12 01:24:20] INFO - 分类可行性评估完成:
+                  目标变量                                          描述 可行性                   原因   正例数   负例数    正例占比    不平衡度                                            泄露特征  可用特征数
+0     is_high_discount                             高折扣商品（折扣率高于中位数）  可行                       4323  4568  0.4862  0.9464  source_discount_rate, calculated_discount_rate     13
+1        is_high_price                             高价格商品（市场价高于中位数）  可行                       4351  4540  0.4894  0.9584                   market_price, promotion_price     13
+2    has_quality_issue                 存在质量问题（data_quality_flag非空）  可行                       7502  1389  0.8438  0.1852                                                     15
+3  discount_consistent  折扣一致（discount_consistency_flag为consistent）  困难  类别极度不平衡（正例占比=97.1%）  8634   257  0.9711  0.0298                                                     15
+[2026-07-12 01:24:20] INFO - 选择目标变量: is_high_discount (高折扣商品（折扣率高于中位数）)
+[2026-07-12 01:24:20] WARNING - 目标变量 'is_high_discount' 存在泄露风险特征: ['source_discount_rate', 'calculated_discount_rate', 'price_reduction_rate', 'discount_amount']
+[2026-07-12 01:24:20] INFO - 从特征集中排除泄露特征: ['source_discount_rate', 'calculated_discount_rate', 'price_reduction_rate', 'discount_amount']
+[2026-07-12 01:24:20] WARNING - 删除 7649 行含缺失值的数据
+[2026-07-12 01:24:20] INFO - 数据切分完成: 训练集 993 行, 测试集 249 行
+[2026-07-12 01:24:20] INFO - 特征: 3 数值 + 8 类别 = 11 列
+[2026-07-12 01:24:20] INFO - 训练模型: LogisticRegression...
+[2026-07-12 01:24:20] INFO -   LogisticRegression: accuracy=0.7510, f1=0.7754, roc_auc=0.8445735910258143
+[2026-07-12 01:24:20] INFO - 训练模型: DecisionTree...
+[2026-07-12 01:24:21] INFO -   DecisionTree: accuracy=0.8474, f1=0.8841, roc_auc=0.9116096769833761
+[2026-07-12 01:24:21] INFO - 训练模型: RandomForest...
+[2026-07-12 01:24:21] INFO -   RandomForest: accuracy=0.8394, f1=0.8693, roc_auc=0.9081294769563455
+[2026-07-12 01:24:21] INFO - 最佳模型: DecisionTree (F1=0.8841)
+[2026-07-12 01:24:21] INFO - 最佳模型已保存: F:\Working\作业\711\keshe\reports\figures\mining\best_classifier_DecisionTree.joblib
+[2026-07-12 01:24:21] INFO - 混淆矩阵已保存: F:\Working\作业\711\keshe\reports\figures\mining\confusion_matrix.png
+[2026-07-12 01:24:21] INFO - ROC 曲线已保存: F:\Working\作业\711\keshe\reports\figures\mining\roc_curve.png
+[2026-07-12 01:24:21] INFO - 特征名数量 (11) 与模型特征数 (705) 不匹配，使用 OneHotEncoder 展开后的特征名
+[2026-07-12 01:24:21] INFO - 特征重要性图已保存: F:\Working\作业\711\keshe\reports\figures\mining\feature_importance.png
+[2026-07-12 01:24:22] INFO - 模型对比图已保存: F:\Working\作业\711\keshe\reports\figures\mining\model_comparison.png
+[2026-07-12 01:24:22] INFO - 分类分析完成: 最佳模型=DecisionTree
+[2026-07-12 01:24:22] INFO - 
+[Step 6/8] 关联规则分析...
+[2026-07-12 01:24:22] INFO - 准备事务数据，类别列: ['category_name', 'price_level_name', 'discount_type', 'stock_status', 'discount_consistency_flag']
+[2026-07-12 01:24:22] INFO - 事务编码完成: 8891 个事务, 38 个商品, 平均每事务 5.00 项
+[2026-07-12 01:24:22] INFO - 挖掘频繁项集 (min_support=0.02)...
+[2026-07-12 01:24:22] INFO - 发现 277 个频繁项集 (最大长度=5)
+[2026-07-12 01:24:22] INFO - 最高支持度: 0.9711
+[2026-07-12 01:24:22] INFO - 生成关联规则 (min_confidence=0.5, min_lift=1.0)...
+[2026-07-12 01:24:22] INFO - 生成 601 条规则 (min_lift=1.0)
+[2026-07-12 01:24:22] INFO - 长度过滤: 601 -> 477 (max_len=4)
+[2026-07-12 01:24:22] INFO - Lift 过滤: 477 -> 477
+[2026-07-12 01:24:22] INFO - 筛选后剩余 477 条规则 (0 条平凡规则)
+[2026-07-12 01:24:22] INFO - 关联规则图已保存: F:\Working\作业\711\keshe\reports\figures\mining\association_rules.png
+[2026-07-12 01:24:22] INFO - 关联规则分析完成: 601 条规则, 筛选后 477 条
+[2026-07-12 01:24:22] INFO - 关联规则分析完成: 477 条规则
+[2026-07-12 01:24:22] INFO - 
+[Step 7/8] 数据泄露检查...
+[2026-07-12 01:24:22] INFO - ==================================================
+[2026-07-12 01:24:22] INFO - 开始数据泄露检查
+[2026-07-12 01:24:22] INFO - ==================================================
+[2026-07-12 01:24:22] INFO - 未检测到直接泄露
+[2026-07-12 01:24:22] INFO - 预处理泄露检查（概念性）：
+[2026-07-12 01:24:22] INFO -   - 确保 StandardScaler 在训练集上拟合，再转换测试集
+[2026-07-12 01:24:22] INFO -   - 确保缺失值填充使用训练集的统计量
+[2026-07-12 01:24:22] INFO -   - 确保特征选择不基于全数据集信息
+[2026-07-12 01:24:22] INFO -   - 推荐使用 Pipeline 和 ColumnTransformer 自动管理
+[2026-07-12 01:24:22] INFO - 切分检查通过：训练集和测试集无重叠
+[2026-07-12 01:24:22] INFO - 泄露检查完成: 0 个问题, 整体风险: 低
+[2026-07-12 01:24:22] INFO - 泄露检查报告已保存: F:\Working\作业\711\keshe\reports\data_quality\leakage_check_report.xlsx
+[2026-07-12 01:24:22] INFO - 
+[Step 8/8] 保存模型与生成报告...
+[2026-07-12 01:24:22] INFO - 模型元数据已保存: F:\Working\作业\711\keshe\data\mining\models\model_metadata.json
+[2026-07-12 01:24:23] INFO - 挖掘汇总报告已保存: F:\Working\作业\711\keshe\reports\mining\数据挖掘结果总结.md
+[2026-07-12 01:24:23] INFO - 
+============================================================
+[2026-07-12 01:24:23] INFO -   第四阶段挖掘分析完成！
+[2026-07-12 01:24:23] INFO -   耗时: 14.99 秒
+[2026-07-12 01:24:23] INFO -   数据: 8891 行 x 23 列
+[2026-07-12 01:24:23] INFO -   聚类: ✓ (K=6)
+[2026-07-12 01:24:23] INFO -   分类: ✓
+[2026-07-12 01:24:23] INFO -   关联规则: ✓ (477 条)
+[2026-07-12 01:24:23] INFO - ============================================================

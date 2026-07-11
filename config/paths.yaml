@@ -1,0 +1,25 @@
+# 项目路径配置
+project_root: ./
+
+data:
+  raw: ./data/raw/
+  interim: ./data/interim/
+  processed: ./data/processed/
+  warehouse:
+    base: ./data/warehouse/
+    dimensions: ./data/warehouse/dimensions/
+    facts: ./data/warehouse/facts/
+    marts: ./data/warehouse/marts/
+    database: ./data/warehouse/database/
+
+reports:
+  base: ./reports/
+  data_quality: ./reports/data_quality/
+  cleaning_logs: ./reports/cleaning_logs/
+  figures: ./reports/figures/
+
+notebooks: ./notebooks/
+docs: ./docs/
+
+raw_data_file: pconlinebest20141111list.xls
+database_file: product_warehouse.db

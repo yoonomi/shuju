@@ -1,0 +1,68 @@
+{
+  "timestamp": "2026-07-12 01:24:22",
+  "data_shape": [
+    8891,
+    23
+  ],
+  "feature_info_A": {
+    "option": "A",
+    "derived_features": [
+      "quality_issue_count"
+    ],
+    "numeric_features": [
+      "market_price",
+      "promotion_price",
+      "source_discount_rate",
+      "calculated_discount_rate",
+      "discount_amount",
+      "price_reduction_rate",
+      "quality_issue_count"
+    ],
+    "dropped_features": [
+      "stock_quantity"
+    ],
+    "missing_handling": "median",
+    "dropped_reason": "库存数据缺失严重（仅1243/8891非空）",
+    "missing_filled": true,
+    "missing_count_before": 1008,
+    "final_row_count": 8891,
+    "final_feature_count": 7
+  },
+  "feature_info_B": {
+    "option": "B",
+    "derived_features": [
+      "quality_issue_count",
+      "stock_missing_flag"
+    ],
+    "numeric_features": [
+      "market_price",
+      "promotion_price",
+      "source_discount_rate",
+      "calculated_discount_rate",
+      "discount_amount",
+      "price_reduction_rate",
+      "stock_quantity",
+      "quality_issue_count"
+    ],
+    "dropped_features": [],
+    "missing_handling": "median",
+    "missing_filled": true,
+    "missing_count_before": 8656,
+    "final_row_count": 8891,
+    "final_feature_count": 8
+  },
+  "clustering": {
+    "success": true,
+    "n_clusters": 6,
+    "n_features": 7
+  },
+  "classification": {
+    "success": true,
+    "best_model": "DecisionTree",
+    "best_f1": 0.8841463414634146
+  },
+  "association_rules": {
+    "success": true,
+    "n_rules": 477
+  }
+}

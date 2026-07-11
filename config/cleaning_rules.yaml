@@ -1,0 +1,142 @@
+# 数据清洗规则配置（第二阶段）
+
+# 无效缺失值文本 —— 这些值将被视为缺失值
+invalid_missing_texts:
+  - ""
+  - "null"
+  - "None"
+  - "nan"
+  - "N/A"
+  - "暂无"
+  - "暂无推荐"
+  - "暂无推荐理由"
+
+# 文本清洗规则
+text_cleaning:
+  strip_whitespace: true                  # 去除首尾空格
+  remove_control_chars: true              # 去除控制字符
+  collapse_multiple_spaces: true          # 合并连续空格
+  convert_invalid_to_nan: true            # 无效文本转缺失值
+
+# 价格字段配置
+price:
+  price_fields:                           # 价格字段列表
+    - 市场价
+    - 双11价
+  raw_suffix: "_raw"                      # 原始值保留后缀
+  clean_suffix: "_clean"                  # 清洗值后缀
+  # 命名方式: 保留原字段 + 新增原始/清洗字段
+  # 例: 市场价 -> market_price_raw, market_price_clean
+  valid_range:
+    min: 0.01
+    max: 1000000
+  # 价格清洗
+  remove_chars:                           # 需去除的字符
+    - "￥"
+    - "¥"
+    - "元"
+    - ","
+    - " "
+    - " "  # 全角空格
+
+# 折扣字段配置
+discount:
+  source_field: "折扣力度"
+  raw_suffix: "_raw"
+  rate_field: "discount_rate"             # 标准化折扣率(0-1)
+  type_field: "discount_type"             # 折扣类型标记
+  valid_range:
+    min: 0
+    max: 1.0
+
+# 库存字段配置
+stock:
+  source_field: "库存"
+  raw_suffix: "_raw"
+  quantity_field: "stock_quantity"        # 数值库存
+  status_field: "stock_status"            # 库存状态
+  text_to_status:                         # 文本 -> 状态映射
+    "有货": "available"
+    "无货": "out_of_stock"
+    "库存紧张": "limited"
+    "-": "unknown"
+
+# 关键字段
+critical_fields:
+  - "商品名称"
+  - "市场价"
+  - "双11价"
+
+# 重复数据识别
+duplicate:
+  # 完全重复：排除追踪字段后所有业务字段完全一致
+  exact_duplicate:
+    exclude_fields:
+      - "source_sheet"
+      - "source_row_number"
+    keep: "first"
+    auto_delete: true
+  
+  # 严格业务重复：商品名称+清洗后价格+商家名称
+  strict_business:
+    key_fields:
+      - "商品名称"
+      - "商家名称"
+    auto_delete: false                    # 不自动删除，仅输出报告
+  
+  # 疑似重复：名称相似
+  suspected:
+    name_similarity_threshold: 0.85       # 名称相似度阈值
+    auto_delete: false
+
+# 异常值处理
+outlier:
+  method: "iqr"
+  multiplier: 1.5
+  columns:
+    - 市场价
+    - 双11价
+    - stock_quantity
+  action: "flag_only"                    # 仅标记，不自动处理
+
+# 价格解析配置
+price_parse:
+  allow_starting_price: true
+  allow_leading_noise: true
+  treat_range_as_warning: true
+  treat_deposit_as_warning: true
+  promotion_expression_as_failure: true
+
+# 折扣验证配置
+discount_validation:
+  consistency_tolerance: 0.02
+  major_difference_threshold: 0.10
+
+# 重复检测配置
+duplicate_detection:
+  exclude_trace_columns:
+    - source_sheet
+    - source_row_number
+  exclude_derived_columns:
+    - data_quality_flag
+    - price_outlier_flag
+    - stock_outlier_flag
+    - discount_invalid_flag
+    - discount_inconsistent_flag
+    - duplicate_suspect_flag
+    - recommendation_missing_flag
+    - discount_consistency_flag
+    - discount_rate_difference
+    - calculated_discount_rate
+  comparison_columns: []
+
+# 质量标记配置
+quality_flags:
+  separator: "|"
+
+# 删除策略
+deletion:
+  delete_exact_duplicates: true           # 删除完全重复
+  delete_missing_product_name: true       # 删除商品名称为空的记录
+  delete_missing_price: false             # 不因价格缺失删除
+  save_rejected: true                     # 保存被拒绝记录

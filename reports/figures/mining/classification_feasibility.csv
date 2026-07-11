@@ -1,0 +1,5 @@
+﻿目标变量,描述,可行性,原因,正例数,负例数,正例占比,不平衡度,泄露特征,可用特征数
+is_high_discount,高折扣商品（折扣率高于中位数）,可行,,4323,4568,0.4862,0.9464,"source_discount_rate, calculated_discount_rate",13
+is_high_price,高价格商品（市场价高于中位数）,可行,,4351,4540,0.4894,0.9584,"market_price, promotion_price",13
+has_quality_issue,存在质量问题（data_quality_flag非空）,可行,,7502,1389,0.8438,0.1852,,15
+discount_consistent,折扣一致（discount_consistency_flag为consistent）,困难,类别极度不平衡（正例占比=97.1%）,8634,257,0.9711,0.0298,,15

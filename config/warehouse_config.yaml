@@ -1,0 +1,60 @@
+# 数据仓库配置
+
+database:
+  engine: "sqlite"
+  path: "./data/warehouse/database/product_warehouse.db"
+
+schema:
+  fact_table: "fact_product"
+  dimension_tables:
+    - dim_product
+    - dim_brand
+    - dim_category
+    - dim_price_level
+  wide_table: "product_analysis_wide_table"
+
+dimensions:
+  dim_product:
+    source: "processed"
+    key: "product_id"
+    attributes:
+      - product_name
+      - product_link
+      - recommendation
+
+  dim_brand:
+    source: "processed"
+    key: "brand_id"
+    attributes:
+      - merchant_name
+
+  dim_category:
+    source: "processed"
+    key: "category_id"
+    attributes:
+      - category_name
+
+  dim_price_level:
+    source: "derived"
+    key: "price_level_id"
+    attributes:
+      - price_level_name
+      - min_price
+      - max_price
+
+facts:
+  fact_product:
+    measures:
+      - market_price
+      - double11_price
+      - discount_rate
+      - stock
+    foreign_keys:
+      - product_id -> dim_product
+      - brand_id -> dim_brand
+      - category_id -> dim_category
+      - price_level_id -> dim_price_level
+
+export:
+  format: "csv"
+  encoding: "utf-8-sig"

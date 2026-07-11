@@ -1,0 +1,26 @@
+# 字段映射配置 - 原始字段 -> 数据仓库字段
+
+source_fields:
+  品类: category_name
+  商品名称: product_name
+  市场价: market_price
+  双11价: double11_price
+  折扣力度: discount_rate
+  商品链接: product_link
+  库存: stock
+  商家名称: merchant_name
+  推荐理由: recommendation
+
+derived_fields:
+  discount_amount:            # 折扣金额 = 市场价 - 双11价
+    expression: "market_price - double11_price"
+    type: decimal
+  discount_depth:             # 折扣深度分类
+    expression: "case when discount_rate >= 0.5 then '高折扣' when discount_rate >= 0.3 then '中折扣' else '低折扣' end"
+    type: string
+  stock_level:                # 库存水平分类
+    expression: "case when stock >= 10000 then '高库存' when stock >= 5000 then '中库存' else '低库存' end"
+    type: string
+  price_level:                # 价格水平分类
+    expression: "case when market_price >= 1000 then '高端' when market_price >= 500 then '中端' else '大众' end"
+    type: string
