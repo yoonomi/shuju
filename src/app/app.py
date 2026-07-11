@@ -28,8 +28,6 @@ st.set_page_config(
 
 from src.app.styles import apply_custom_css
 from src.app.services.data_loader import load_wide_table
-from src.app.services.mining_service import get_analysis_overview
-from src.app.components.metric_cards import render_metric_row
 
 
 # ──────────────────────────────────────────
@@ -92,73 +90,13 @@ def render_sidebar():
         else:
             st.caption("数据未加载")
 
-        st.caption("数据源: 天猫双11运动户外")
-        st.caption("v1.0 | Streamlit")
-
-        st.markdown("---")
-        st.caption("🔧 开发: GitHub Copilot")
+        st.caption("数据源：2014年天猫双11共17个商品会场")
+        st.caption("课程设计项目 | Python · SQLite · Streamlit")
 
     return page_key
 
 
-def render_overview():
-    """渲染系统概览（首页）"""
-    st.markdown('<h1 class="main-header">双11商品数据仓库与数据挖掘分析系统</h1>',
-                unsafe_allow_html=True)
 
-    st.markdown("""
-    <div class="card">
-        基于天猫双11运动户外商品数据，构建完整的数据仓库体系，
-        并通过数据挖掘技术分析商品促销规律，最终以可视化仪表板呈现分析结果。
-    </div>
-    """, unsafe_allow_html=True)
-
-    overview = get_analysis_overview()
-
-    st.subheader("📈 核心指标一览")
-    metrics = [
-        ("商品记录数", f"{overview.get('total_products', 0):,}", "清洗后的商品促销记录总数"),
-        ("商品品类", str(overview.get('total_categories', 0)), "覆盖的细分会场/品类数量"),
-        ("商家数量", f"{overview.get('total_merchants', 0):,}", "参与活动的商家总数"),
-        ("平均促销价", f"¥{overview.get('avg_price', 0):.1f}", "所有商品的平均促销价格"),
-        ("平均折扣率", f"{overview.get('avg_discount', 0)*100:.1f}%", "所有商品的平均降价幅度"),
-        ("聚类分组", str(overview.get('n_clusters', 0)), "KMeans 聚类分组数"),
-        ("关联规则", str(overview.get('n_rules', 0)), "挖掘出的关联规则数"),
-        ("分类目标", str(overview.get('classification_targets', 0)), "分类预测候选目标数"),
-    ]
-    render_metric_row(metrics, columns_count=4)
-
-    st.markdown("---")
-
-    # 功能介绍
-    st.subheader("🔍 功能导航")
-
-    col1, col2, col3 = st.columns(3)
-
-    with col1:
-        st.markdown("""
-        **📊 系统概览** - 项目整体数据概览
-        **🔍 数据质量** - 质量评估与清洗日志
-        **🏷️ 商品分析** - 价格/折扣/库存分析
-        """)
-
-    with col2:
-        st.markdown("""
-        **🏪 商家与品类** - 商家/品类维度分析
-        **🗄️ 数据仓库** - 星型模式 ER 图
-        **🧩 聚类分析** - KMeans 商品分组
-        """)
-
-    with col3:
-        st.markdown("""
-        **🤖 分类分析** - 潜力分类预测
-        **🔗 关联规则** - 属性关联挖掘
-        **📋 数据明细** - 全量数据浏览
-        """)
-
-    st.markdown("---")
-    st.caption("天猫双11运动户外商品数据仓库与数据挖掘分析系统")
-    st.caption("数据来源: 2014年天猫双11运动户外会场商品页面数据")
 
 
 def main():
@@ -169,11 +107,8 @@ def main():
     # 侧边栏导航
     page_key = render_sidebar()
 
-    # 动态页面路由
-    if page_key == "系统概览":
-        render_overview()
-    else:
-        render_page(page_key)
+    # 动态页面路由（所有页面统一通过 import_module 加载）
+    render_page(page_key)
 
 
 if __name__ == '__main__':

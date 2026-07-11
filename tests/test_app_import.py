@@ -56,9 +56,8 @@ class TestAppImport:
     def test_app_main_importable(self):
         """app.py 主模块应可导入"""
         try:
-            from src.app.app import main, render_overview, render_page
+            from src.app.app import main, render_page
             assert callable(main)
-            assert callable(render_overview)
             assert callable(render_page)
         except Exception as exc:
             pytest.fail(f"app.py 导入失败: {exc}")
