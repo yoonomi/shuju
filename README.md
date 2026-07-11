@@ -66,7 +66,9 @@ keshe/
 ├── tests/                           # 测试
 │   ├── test_preprocessing.py
 │   ├── test_etl.py
-│   └── test_warehouse.py
+│   ├── test_warehouse.py
+│   ├── test_app_preflight.py        # Web应用预检测试
+│   └── test_app_services.py         # Web应用服务测试
 ├── docs/                            # 文档
 │   ├── 项目计划.md
 │   ├── 数据字典.md
@@ -94,8 +96,9 @@ pip install -r requirements.txt
 ### 运行方式
 1. **完整ETL流程**: `python main.py --mode etl`
 2. **Jupyter Notebook**: 按编号顺序依次执行 notebooks/ 中的 notebook
-3. **Web应用**: `python src/app/app.py` (待实现)
-4. **Docker**: `docker-compose up`
+3. **Web应用 (Streamlit)**: `streamlit run src/app/app.py` 然后访问 http://localhost:8501
+4. **Docker**: `docker-compose up` 然后访问 http://localhost:8501
+5. **预检检查**: `python -m src.app.preflight_check` 检查所有必需文件是否存在
 
 ## 数据集说明
 - 来源：天猫双11运动户外会场
@@ -108,4 +111,35 @@ pip install -r requirements.txt
 3. 数据仓库设计与建模
 4. ETL流程实现
 5. 数据挖掘建模
+6. Web可视化系统
+
+## Web 可视化系统
+
+本项目使用 **Streamlit** 构建数据可视化仪表板，提供 9 个功能页面：
+
+| 页面 | 功能 |
+|------|------|
+| 📊 系统概览 | 项目整体数据概览、核心指标、品类/价格分布 |
+| 🔍 数据质量 | 质量评估指标、清洗日志、解析状态、字段映射 |
+| 🏷️ 商品分析 | 价格/折扣/库存多维分析，支持交互筛选 |
+| 🏪 商家与品类 | 商家/品类维度分析、来源会场分析 |
+| 🗄️ 数据仓库 | 星型模式 ER 图、SQLite 表结构浏览 |
+| 🧩 聚类分析 | KMeans 聚类结果（使用3个特征）、簇特征对比 |
+| 🤖 分类分析 | 分类可行性评估、模型性能、数据泄露声明 |
+| 🔗 关联规则 | Apriori 属性关联规则（非购物篮分析） |
+| 📋 数据明细 | 全量数据浏览、多条件筛选、搜索、导出 |
+
+### 预检脚本
+
+在启动 Web 应用前，运行预检脚本检查所有必需文件：
+
+```bash
+python -m src.app.preflight_check
+```
+
+### 启动 Web 应用
+
+```bash
+streamlit run src/app/app.py
+```
 6. 可视化与结果分析

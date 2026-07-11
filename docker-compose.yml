@@ -5,10 +5,11 @@ services:
     build: .
     container_name: tmall-analysis
     ports:
-      - "8050:8050"
+      - "8501:8501"
     volumes:
       - ./data:/app/data
       - ./outputs:/app/outputs
+      - ./logs:/app/logs
     environment:
       - PYTHONUNBUFFERED=1
-    command: python src/app/app.py
+    command: streamlit run src/app/app.py --server.port=8501 --server.address=0.0.0.0

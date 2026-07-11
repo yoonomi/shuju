@@ -14,8 +14,8 @@ RUN pip install --no-cache-dir -r requirements.txt
 # 复制项目代码
 COPY . .
 
-# 暴露端口（Web应用）
-EXPOSE 8050
+# 暴露端口（Streamlit Web应用）
+EXPOSE 8501
 
-# 默认命令
-CMD ["python", "src/app/app.py"]
+# 默认命令 - 启动 Streamlit 应用
+CMD ["streamlit", "run", "src/app/app.py", "--server.port=8501", "--server.address=0.0.0.0"]
