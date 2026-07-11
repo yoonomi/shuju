@@ -8,6 +8,7 @@
 """
 
 import sys
+from importlib import import_module
 from pathlib import Path
 
 # 确保项目根目录在路径中
@@ -32,20 +33,38 @@ from src.app.components.metric_cards import render_metric_row
 
 
 # ──────────────────────────────────────────
-# 页面路由
+# 动态页面路由
 # ──────────────────────────────────────────
 
-PAGES = {
-    "系统概览": "1_系统概览",
-    "数据质量": "2_数据质量",
-    "商品分析": "3_商品分析",
-    "商家与品类": "4_商家与品类",
-    "数据仓库": "5_数据仓库",
-    "聚类分析": "6_聚类分析",
-    "分类分析": "7_分类分析",
-    "关联规则": "8_关联规则",
-    "数据明细": "9_数据明细",
+PAGE_MODULES = {
+    "系统概览": "src.app.pages.系统概览",
+    "数据质量": "src.app.pages.数据质量",
+    "商品分析": "src.app.pages.商品分析",
+    "商家与品类": "src.app.pages.商家与品类",
+    "数据仓库": "src.app.pages.数据仓库",
+    "聚类分析": "src.app.pages.聚类分析",
+    "分类分析": "src.app.pages.分类分析",
+    "关联规则": "src.app.pages.关联规则",
+    "数据明细": "src.app.pages.数据明细",
 }
+
+
+def render_page(page_name: str) -> None:
+    """动态导入并渲染指定页面"""
+    module_path = PAGE_MODULES.get(page_name)
+    if module_path is None:
+        st.error(f"未知页面：{page_name}")
+        return
+    try:
+        module = import_module(module_path)
+        render = getattr(module, "render", None)
+        if not callable(render):
+            st.error(f"页面模块缺少render函数：{module_path}")
+            return
+        render()
+    except Exception as exc:
+        st.error(f"页面加载失败：{page_name}")
+        st.caption("请检查页面模块、依赖文件和数据路径。")
 
 
 def render_sidebar():
@@ -58,7 +77,7 @@ def render_sidebar():
         st.markdown("### 📂 导航菜单")
         page_key = st.radio(
             "选择页面",
-            options=list(PAGES.keys()),
+            options=list(PAGE_MODULES.keys()),
             key="navigation",
             label_visibility="collapsed",
         )
@@ -150,38 +169,11 @@ def main():
     # 侧边栏导航
     page_key = render_sidebar()
 
-    # 页面路由
-    page_module = PAGES.get(page_key)
-
-    if page_module == "1_系统概览":
-        from src.app.pages import 系统概览 as page_sys
-        page_sys.render()
-    elif page_module == "2_数据质量":
-        from src.app.pages import 数据质量 as page_quality
-        page_quality.render()
-    elif page_module == "3_商品分析":
-        from src.app.pages import 商品分析 as page_product
-        page_product.render()
-    elif page_module == "4_商家与品类":
-        from src.app.pages import 商家与品类 as page_merchant
-        page_merchant.render()
-    elif page_module == "5_数据仓库":
-        from src.app.pages import 数据仓库 as page_wh
-        page_wh.render()
-    elif page_module == "6_聚类分析":
-        from src.app.pages import 聚类分析 as page_cluster
-        page_cluster.render()
-    elif page_module == "7_分类分析":
-        from src.app.pages import 分类分析 as page_class
-        page_class.render()
-    elif page_module == "8_关联规则":
-        from src.app.pages import 关联规则 as page_ar
-        page_ar.render()
-    elif page_module == "9_数据明细":
-        from src.app.pages import 数据明细 as page_detail
-        page_detail.render()
-    else:
+    # 动态页面路由
+    if page_key == "系统概览":
         render_overview()
+    else:
+        render_page(page_key)
 
 
 if __name__ == '__main__':

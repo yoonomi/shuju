@@ -21,13 +21,23 @@ env/
 .vscode/
 .idea/
 
-# Data
-data/warehouse/
-data/processed/
+# Data - generated files
+data/processed/*
+data/warehouse/*
+data/mining/models/*
 
-# Outputs
-outputs/figures/
-outputs/reports/
+# Keep important data source files
+!data/raw/*.xls
+!data/raw/*.xlsx
+!data/raw/*.csv
+
+# Keep mining results (non-model)
+!data/mining/clustering/
+!data/mining/classification/
+!data/mining/association/
+
+# Logs
+logs/
 
 # Docker
 docker-data/

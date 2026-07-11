@@ -26,7 +26,7 @@ from src.app.config import (
 def check_file(path: Path, label: str, critical: bool = True) -> Tuple[bool, str]:
     """检查文件是否存在"""
     exists = path.exists()
-    status = "✅" if exists else ("❌ [严重]" if critical else "⚠️ [警告]")
+    status = "[PASS]" if exists else ("[FAIL] [严重]" if critical else "[WARN] [警告]")
     if exists:
         size = path.stat().st_size / 1024
         return True, f"{status} {label}: {path.name} ({size:.1f} KB)"
@@ -38,7 +38,7 @@ def check_file(path: Path, label: str, critical: bool = True) -> Tuple[bool, str
 def check_directory(path: Path, label: str, critical: bool = True) -> Tuple[bool, str]:
     """检查目录是否存在"""
     exists = path.exists() and path.is_dir()
-    status = "✅" if exists else ("❌ [严重]" if critical else "⚠️ [警告]")
+    status = "[PASS]" if exists else ("[FAIL] [严重]" if critical else "[WARN] [警告]")
     level = "严重" if critical else "警告"
     return (True if exists else not critical), f"{status} {label}: {'存在' if exists else f'不存在 ({level})'}"
 
@@ -129,14 +129,14 @@ def run_checks() -> List[str]:
     print("=" * 60)
 
     if all_pass:
-        print("  预检结果: ✅ 全部通过")
-        print(f"  {sum(1 for r in results if '✅' in r)}/{len(results)} 项检查通过")
+        print("  预检结果: [PASS] 全部通过")
+        print(f"  {sum(1 for r in results if '[PASS]' in r)}/{len(results)} 项检查通过")
     else:
-        print("  预检结果: ❌ 存在严重问题")
+        print("  预检结果: [FAIL] 存在严重问题")
         for r in results:
-            if '❌' in r:
+            if '[FAIL]' in r:
                 print(f"    {r}")
-        print(f"  {sum(1 for r in results if '✅' in r)}/{len(results)} 项检查通过")
+        print(f"  {sum(1 for r in results if '[PASS]' in r)}/{len(results)} 项检查通过")
 
     print("=" * 60)
     return results, all_pass

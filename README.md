@@ -1,117 +1,92 @@
-# 天猫双11运动户外商品数据仓库构建与销售潜力挖掘分析系统
+# 天猫双11商品数据仓库、数据治理与数据挖掘分析系统
 
 ## 项目简介
-本项目基于天猫双11运动户外会场商品数据，构建完整的数据仓库体系，并通过数据挖掘技术分析商品的销售潜力，最终以可视化系统和Web应用呈现分析结果。
 
-## 项目结构
+本项目基于**天猫双11**（2014年）商品页面数据（17张工作表，8907条原始记录），构建完整的数据仓库体系，实施数据治理与清洗，并通过数据挖掘技术分析商品促销规律，最终以可视化仪表板呈现分析结果。
+
+- **数据量**：17张工作表，8907条原始记录 → 清洗后 8891 条有效记录，16 条被标记拒绝
+- **技术栈**：Python, Pandas, SQLite, Scikit-learn, Streamlit, Plotly
+- **项目目标**：教学实践性质的数据工程全流程演示
+
+## 项目架构
 
 ```
 keshe/
 ├── config/                          # 配置文件
-│   ├── paths.yaml                   # 路径配置
-│   ├── cleaning_rules.yaml          # 清洗规则
-│   ├── field_mapping.yaml           # 字段映射
-│   └── warehouse_config.yaml        # 仓库配置
-├── data/
-│   ├── raw/                         # 原始数据
+├── data/                            # 数据分层
+│   ├── raw/                         # 原始数据（Excel）
 │   ├── interim/                     # 中间数据
-│   ├── processed/                   # 处理后数据
-│   └── warehouse/                   # 数据仓库
-│       ├── dimensions/              # 维度表CSV
-│       ├── facts/                   # 事实表CSV
-│       ├── marts/                   # 分析宽表
-│       └── database/                # SQLite数据库
-├── notebooks/                       # Jupyter Notebooks
-│   ├── 01_原始数据探索与质量评估.ipynb
-│   ├── 02_数据清洗与治理.ipynb
-│   ├── 03_数据仓库设计与建模.ipynb
-│   ├── 04_ETL流程实现.ipynb
-│   ├── 05_数据挖掘建模.ipynb
-│   └── 06_可视化与结果分析.ipynb
+│   ├── processed/                   # 清洗后数据
+│   ├── warehouse/                   # 数据仓库（维度/事实/宽表/SQLite）
+│   └── mining/                      # 挖掘结果（聚类/分类/关联规则/模型）
+├── notebooks/                       # Jupyter Notebooks（Stage 1-5）
 ├── src/                             # 源代码
-│   ├── data_preprocessing/          # 数据预处理
-│   │   ├── data_profiling.py        # 数据探索分析
-│   │   ├── missing_value.py         # 缺失值处理
-│   │   ├── duplicate_handler.py     # 重复值处理
-│   │   ├── format_standardization.py# 格式标准化
-│   │   └── outlier_handler.py       # 异常值处理
-│   ├── etl/                         # ETL过程
-│   │   ├── extract.py               # 数据抽取
-│   │   ├── transform.py             # 数据转换
-│   │   ├── load.py                  # 数据加载
-│   │   ├── cleaning_logger.py       # 清洗日志
-│   │   └── pipeline.py              # 流程编排
-│   ├── warehouse/                   # 数据仓库
-│   │   ├── schema.py                # 模式定义
-│   │   ├── dimension_builder.py     # 维度表构建
-│   │   ├── fact_builder.py          # 事实表构建
-│   │   └── wide_table_builder.py    # 宽表构建
-│   ├── mining/                      # 数据挖掘
-│   │   ├── clustering.py            # 聚类分析
-│   │   ├── classification.py        # 分类/潜力预测
-│   │   ├── association_rules.py     # 关联规则
-│   │   └── evaluation.py            # 模型评估
-│   ├── visualization/               # 可视化
-│   │   ├── quality_charts.py        # 质量图表
-│   │   ├── mining_charts.py         # 挖掘图表
-│   │   └── dashboard_charts.py      # 仪表板图表
-│   └── app/                         # Web应用
-│       ├── app.py                   # 应用入口
-│       ├── pages/                   # 页面
-│       └── components/              # 组件
-├── reports/                         # 报告输出
-│   ├── data_quality/                # 数据质量报告
-│   ├── cleaning_logs/               # 清洗日志
-│   └── figures/                     # 图表输出
-├── tests/                           # 测试
-│   ├── test_preprocessing.py
-│   ├── test_etl.py
-│   ├── test_warehouse.py
-│   ├── test_app_preflight.py        # Web应用预检测试
-│   └── test_app_services.py         # Web应用服务测试
-├── docs/                            # 文档
-│   ├── 项目计划.md
-│   ├── 数据字典.md
-│   ├── 数据治理规则.md
-│   └── 系统设计说明.md
+│   ├── data_preprocessing/          # Stage 2: 数据预处理与清洗
+│   ├── warehouse/                   # Stage 3: 数据仓库建模
+│   ├── etl/                         # Stage 4: ETL 流程
+│   ├── mining/                      # Stage 5: 数据挖掘
+│   ├── visualization/               # 可视化图表
+│   └── app/                         # Stage 6: Streamlit Web 应用
+├── reports/                         # 报告与日志
+├── tests/                           # 单元测试
+├── docs/                            # 设计文档
 ├── main.py                          # 项目主入口
-├── requirements.txt                 # Python依赖
-├── Dockerfile                       # Docker镜像
-├── docker-compose.yml               # Docker编排
-├── .gitignore
-└── README.md                        # 项目说明
+└── docker-compose.yml               # Docker 部署
 ```
+
+## 项目阶段
+
+| 阶段 | 内容 | 运行方式 |
+|------|------|----------|
+| Stage 1 | 原始数据探索与质量评估 | `notebooks/01_原始数据探索与质量评估.ipynb` |
+| Stage 2 | 数据清洗与治理 | `python -m src.data_preprocessing.data_cleaning` |
+| Stage 3 | 数据仓库设计与建模 | `python -m src.warehouse.build_warehouse` |
+| Stage 4 | ETL 流程实现 | `python main.py --mode etl` |
+| Stage 5 | 数据挖掘建模 | `python -m src.mining.run_mining` |
+| Stage 6 | Web 可视化系统 | `streamlit run src/app/app.py` |
 
 ## 快速开始
 
 ### 环境要求
 - Python 3.10+
-- Docker (可选)
+- Docker（可选）
 
 ### 安装依赖
 ```bash
 pip install -r requirements.txt
 ```
 
-### 运行方式
-1. **完整ETL流程**: `python main.py --mode etl`
-2. **Jupyter Notebook**: 按编号顺序依次执行 notebooks/ 中的 notebook
-3. **Web应用 (Streamlit)**: `streamlit run src/app/app.py` 然后访问 http://localhost:8501
-4. **Docker**: `docker-compose up` 然后访问 http://localhost:8501
-5. **预检检查**: `python -m src.app.preflight_check` 检查所有必需文件是否存在
+### 运行各阶段
+```bash
+# Stage 2: 数据清洗
+python -m src.data_preprocessing.data_cleaning
 
-## 数据集说明
-- 来源：天猫双11运动户外会场
-- 记录数：608条商品数据
-- 字段：品类、商品名称、市场价、双11价、折扣力度、商品链接、库存、商家名称、推荐理由
+# Stage 3: 数据仓库构建（含验证）
+python -m src.warehouse.build_warehouse --validate
 
-## 项目阶段
-1. 原始数据探索与质量评估
-2. 数据清洗与治理
-3. 数据仓库设计与建模
-4. ETL流程实现
-5. 数据挖掘建模
-6. Web可视化系统
+# Stage 4: ETL 全流程
+python main.py --mode etl
+
+# Stage 5: 数据挖掘
+python -m src.mining.run_mining
+
+# Stage 6: 启动 Web 应用
+streamlit run src/app/app.py
+
+# 预检检查
+python -m src.app.preflight_check
+```
+
+### Docker 部署
+```bash
+docker compose up
+```
+访问 http://localhost:8501
+
+### 运行测试
+```bash
+pytest tests/ -v
+```
 
 ## Web 可视化系统
 
@@ -129,17 +104,10 @@ pip install -r requirements.txt
 | 🔗 关联规则 | Apriori 属性关联规则（非购物篮分析） |
 | 📋 数据明细 | 全量数据浏览、多条件筛选、搜索、导出 |
 
-### 预检脚本
+## 重要说明
 
-在启动 Web 应用前，运行预检脚本检查所有必需文件：
-
-```bash
-python -m src.app.preflight_check
-```
-
-### 启动 Web 应用
-
-```bash
-streamlit run src/app/app.py
-```
-6. 可视化与结果分析
+- **数据来源**：2014年天猫双11会场商品页面数据，非订单数据，无实际销售量信息
+- **数据量**：8907条原始记录，清洗后8891条，16条被标记为拒绝记录
+- **分类分析**：教学内容中的分类预测为教学演示，基于促销属性而非真实销售潜力
+- **关联规则**：属性关联挖掘（品类/折扣/库存等属性间的关系），非购物篮分析（无订单数据）
+- **时间范围**：数据采集于2014年双11期间，不代表当前市场状况
